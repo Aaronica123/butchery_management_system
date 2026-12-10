@@ -26,7 +26,7 @@ export class PurchaseService {
         return data;
     }
     async data_fetch(){
-        const {data,error}=await this.db.client.schema("butchery_schema").from("purchase").select("*");
+        const {data,error}=await this.db.client.schema("butchery_schema").from("purchase").select("*").order("created",{ascending:true});
         if(error){
             throw new Error(error.message)
         }

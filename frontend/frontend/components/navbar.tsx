@@ -9,7 +9,18 @@ import Head_text from "./text";
 import { Spinner, Text } from "@radix-ui/themes";
 import { toast } from "sonner";
 import { Child_text1 } from "./text";
+import { usePathname } from "next/navigation";
+import "../app/pages/forms/purchase_fetch/pg.css"
 export default function Navbar({children}:{children: React.ReactNode;}){
+    const path=usePathname()
+    const Active=(nav:string)=>{
+        if(nav==path){
+            return true;
+        }else{
+            return false;
+        }
+    }
+    
     const[act,setact]=useState(false)
     const route=useRouter()
     const [btn,setbtn]=useState({b1:true,b2:false,b3:false,b4:false,b5:false,b6:false,b7:false,b8:false,b9:false,b10:false})
@@ -87,12 +98,12 @@ export default function Navbar({children}:{children: React.ReactNode;}){
     return(
         <>
         {/* <button type="button" onClick={()=>click('b3')}></button> */}
-        <div style={{width:"100%",height:"100%",display:"flex",flexDirection:"column",overflow:"hidden"}}>
+        <div style={{width:"100%",height:"100vh",display:"flex",flexDirection:"column",overflow:"hidden"}}>
             <div style={{position:"absolute",inset:0, zIndex:2,backdropFilter:"blur(10px)",
-                height:"100%",width:"100%",
+                height:"100vh",width:"100%",
                 background:"rgba(0,0,0,0.15)",opacity:act?1:0,pointerEvents:act?"auto":"none"}} onClick={()=>setact(false)}>
             </div>
-            <div style={{position:"absolute",width:"288px",inset:0,height:"100%",
+            <div style={{position:"absolute",width:"288px",inset:0,height:"100vh",
                 zIndex:5,transform:act?"translateX(0)":"translateX(-100%)",
                 transition:"ease-in-out transform 300ms",flexGrow:"0",display:"flex",flexDirection:"column",
                 background:"#FAF9F6",visibility: act ? "visible" : "hidden",
@@ -119,41 +130,41 @@ export default function Navbar({children}:{children: React.ReactNode;}){
   overflowX:"hidden",}}>
             <div style={{width:"100%",height:"fit-content",display:"flex",padding:"10px"}}>
                 <button onClick={()=>{route.push('/pages/dashboard');setact(false);click('b1')}} style={{
-                    cursor:"pointer",padding:"6px",borderRadius:"5px",gap:"5px",border:btn.b1?"none":"solid 1px #DEDAD4",
+                    cursor:"pointer",padding:"6px",borderRadius:"5px",gap:"5px",border:Active('/pages/dashboard')?"none":"solid 1px #DEDAD4",
                     justifyContent:"left",display:"flex",flexDirection:"row",alignItems:"center",
-                    backgroundColor:btn.b1?"#742C38":"#FFF9F0",width:"240px",height:"fit-content",
+                    backgroundColor:Active('/pages/dashboard')?"#742C38":"#FFF9F0",width:"240px",height:"fit-content",
                     }}>
                     
-                    <LayoutDashboard color={btn.b1?"#FFF9F0":"#6B5E56" }style={{marginRight:"10px"}}></LayoutDashboard>
+                    <LayoutDashboard color={Active('/pages/dashboard')?"#FFF9F0":"#6B5E56" }style={{marginRight:"10px"}}></LayoutDashboard>
                     
-                    <Text size={"4"} weight={"medium"} style={{fontFamily:"Inter",color:btn.b1?"#FFFFFF":"#6B5E56" }}>
+                    <Text size={"4"} weight={"medium"} style={{fontFamily:"Inter",color:Active('/pages/dashboard')?"#FFFFFF":"#6B5E56" }}>
                         Dashboard
                     </Text>
                 </button>
             </div>
-            <div style={{width:"100%",height:"100%",display:"flex",padding:"10px"}}>
+            <div style={{width:"100%",height:"fit-content",display:"flex",padding:"10px"}}>
                 <button onClick={()=>{route.push('/pages/forms/analysis');setact(false);click('b10')}} style={{
-                    cursor:"pointer",padding:"6px",borderRadius:"5px",gap:"5px",border:btn.b10?"none":"solid 1px #DEDAD4",
+                    cursor:"pointer",padding:"6px",borderRadius:"5px",gap:"5px",border:Active('/pages/forms/analysis')?"none":"solid 1px #DEDAD4",
                     justifyContent:"left",display:"flex",flexDirection:"row",alignItems:"center",
-                    backgroundColor:btn.b10?"#742C38":"#FFF9F0",width:"240px",height:"fit-content"}}>
+                    backgroundColor:Active('/pages/forms/analysis')?"#742C38":"#FFF9F0",width:"240px",height:"fit-content"}}>
                     
-                    <Inspect color={btn.b10?"#FFFFFF":"#6B5E56"} style={{marginRight:"10px"}}></Inspect>
+                    <Inspect color={Active('/pages/forms/analysis')?"#FFFFFF":"#6B5E56"} style={{marginRight:"10px"}}></Inspect>
                     
-                    <Text size={"4"} weight={"medium"} style={{fontFamily:"Inter",color:btn.b10?"#FFFFFF":"#6B5E56"}}>
+                    <Text size={"4"} weight={"medium"} style={{fontFamily:"Inter",color:Active('/pages/forms/analysis')?"#FFFFFF":"#6B5E56"}}>
                       View Analytics
                     </Text></button>
             </div>
             <div style={{width:"100%",height:"fit-content",display:"flex",padding:"10px"}}>
                 <button onClick={()=>{route.push('/pages/forms');setact(false);click('b2')}}
                   style={{
-                    cursor:"pointer",padding:"6px",borderRadius:"5px",gap:"5px",border:btn.b2?"none":"solid 1px #DEDAD4",
+                    cursor:"pointer",padding:"6px",borderRadius:"5px",gap:"5px",border:Active('/pages/forms')?"none":"solid 1px #DEDAD4",
                     justifyContent:"left",display:"flex",flexDirection:"row",alignItems:"center",
-                    backgroundColor:btn.b2?"#742C38":"#FFF9F0",width:"240px",height:"fit-content"}}
+                    backgroundColor:Active('/pages/forms')?"#742C38":"#FFF9F0",width:"240px",height:"fit-content"}}
                     >
 
-                    <FilePlus color={btn.b2?"#FFFFFF":"#6B5E56" } style={{marginRight:"10px"}}></FilePlus>
+                    <FilePlus color={Active('/pages/forms')?"#FFFFFF":"#6B5E56" } style={{marginRight:"10px"}}></FilePlus>
                     
-                    <Text size={"4"} weight={"medium"} style={{fontFamily:"Inter",color:btn.b2?"#FFFFFF":"#6B5E56"}}>
+                    <Text size={"4"} weight={"medium"} style={{fontFamily:"Inter",color:Active('/pages/forms')?"#FFFFFF":"#6B5E56"}}>
                         Create Purchase
                     </Text>    
                         
@@ -163,14 +174,14 @@ export default function Navbar({children}:{children: React.ReactNode;}){
             <div style={{width:"100%",height:"fit-content",display:"flex",padding:"10px"}}>
                 <button onClick={()=>{route.push('/pages/forms/purchase_fetch');setact(false);click('b9')}}
                   style={{
-                    cursor:"pointer",padding:"6px",borderRadius:"5px",gap:"5px",border:btn.b9?"none":"solid 1px #DEDAD4",
+                    cursor:"pointer",padding:"6px",borderRadius:"5px",gap:"5px",border:Active('/pages/forms/purchase_fetch')?"none":"solid 1px #DEDAD4",
                     justifyContent:"left",display:"flex",flexDirection:"row",alignItems:"center",
-                    backgroundColor:btn.b9?"#742C38":"#FFF9F0",width:"240px",height:"fit-content"}}
+                    backgroundColor:Active('/pages/forms/purchase_fetch')?"#742C38":"#FFF9F0",width:"240px",height:"fit-content"}}
                     >
 
-                    <FileLineChart color={btn.b9?"#FFFFFF":"#6B5E56" } style={{marginRight:"10px"}}></FileLineChart>
+                    <FileLineChart color={Active('/pages/forms/purchase_fetch')?"#FFFFFF":"#6B5E56" } style={{marginRight:"10px"}}></FileLineChart>
                     
-                    <Text size={"4"} weight={"medium"} style={{fontFamily:"Inter",color:btn.b9?"#FFFFFF":"#6B5E56"}}>
+                    <Text size={"4"} weight={"medium"} style={{fontFamily:"Inter",color:Active('/pages/forms/purchase_fetch')?"#FFFFFF":"#6B5E56"}}>
                         Fetch Purchase
                     </Text>    
                         
@@ -180,15 +191,15 @@ export default function Navbar({children}:{children: React.ReactNode;}){
             <div style={{width:"100%",height:"fit-content",display:"flex",padding:"10px"}}>
                 <button onClick={()=>{route.push('/pages/forms/stock');setact(false);click('b3')}} 
                 style={{
-                    cursor:"pointer",padding:"6px",borderRadius:"5px",gap:"5px",border:btn.b3?"none":"solid 1px #DEDAD4",
+                    cursor:"pointer",padding:"6px",borderRadius:"5px",gap:"5px",border:Active('/pages/forms/stock')?"none":"solid 1px #DEDAD4",
                     justifyContent:"left",display:"flex",flexDirection:"row",alignItems:"center",
-                    backgroundColor:btn.b3?"#742C38":"#FFF9F0",width:"240px",height:"fit-content"}}
+                    backgroundColor:Active('/pages/forms/stock')?"#742C38":"#FFF9F0",width:"240px",height:"fit-content"}}
                 
                 >
                     
-                    <FilePlus color={btn.b3?"#FFFFFF":"#6B5E56" }style={{marginRight:"10px"}}></FilePlus>
+                    <FilePlus color={Active('/pages/forms/stock')?"#FFFFFF":"#6B5E56" }style={{marginRight:"10px"}}></FilePlus>
                     
-                    <Text size={"4"} weight={"medium"} style={{fontFamily:"Inter",color:btn.b3?"#FFFFFF":"#6B5E56"}}>
+                    <Text size={"4"} weight={"medium"} style={{fontFamily:"Inter",color:Active('/pages/forms/stock')?"#FFFFFF":"#6B5E56"}}>
                         Create Stock
                     </Text>  
                 
@@ -196,25 +207,25 @@ export default function Navbar({children}:{children: React.ReactNode;}){
             </div>
             <div style={{width:"100%",height:"fit-content",display:"flex",padding:"10px"}}>
                 <button onClick={()=>{route.push('/pages/forms/stock/fetch');setact(false);click('b4')}} style={{
-                    cursor:"pointer",padding:"6px",borderRadius:"5px",gap:"5px",border:btn.b4?"none":"solid 1px #DEDAD4",
+                    cursor:"pointer",padding:"6px",borderRadius:"5px",gap:"5px",border:Active('/pages/forms/stock/fetch')?"none":"solid 1px #DEDAD4",
                     justifyContent:"left",display:"flex",flexDirection:"row",alignItems:"center",
-                    backgroundColor:btn.b4?"#742C38":"#FFF9F0",width:"240px",height:"fit-content"}}>
+                    backgroundColor:Active('/pages/forms/stock/fetch')?"#742C38":"#FFF9F0",width:"240px",height:"fit-content"}}>
                         
-                        <FileLineChart color={btn.b4?"#FFFFFF":"#6B5E56"} style={{marginRight:"10px"}}></FileLineChart>
+                        <FileLineChart color={Active('/pages/forms/stock/fetch')?"#FFFFFF":"#6B5E56"} style={{marginRight:"10px"}}></FileLineChart>
                     
-                    <Text size={"4"} weight={"medium"} style={{fontFamily:"Inter",color:btn.b4?"#FFFFFF":"#6B5E56"}}>
+                    <Text size={"4"} weight={"medium"} style={{fontFamily:"Inter",color:Active('/pages/forms/stock/fetch')?"#FFFFFF":"#6B5E56"}}>
                         Fetch Stock
                     </Text>  
                         </button>
             </div>
              <div style={{width:"100%",height:"fit-content",display:"flex",padding:"10px"}}>
                 <button onClick={()=>{route.push('/pages/forms/expenses');setact(false);click('b5')}} style={{
-                    cursor:"pointer",padding:"6px",borderRadius:"5px",gap:"5px",border:btn.b5?"none":"solid 1px #DEDAD4",
+                    cursor:"pointer",padding:"6px",borderRadius:"5px",gap:"5px",border:Active('/pages/forms/expenses')?"none":"solid 1px #DEDAD4",
                     justifyContent:"left",display:"flex",flexDirection:"row",alignItems:"center",
-                    backgroundColor:btn.b5?"#742C38":"#FFF9F0",width:"240px",height:"fit-content"}}>
-                            <FilePlus color={btn.b5?"#FFFFFF":"#6B5E56"} style={{marginRight:"10px"}}></FilePlus>
+                    backgroundColor:Active('/pages/forms/expenses')?"#742C38":"#FFF9F0",width:"240px",height:"fit-content"}}>
+                            <FilePlus color={Active('/pages/forms/expenses')?"#FFFFFF":"#6B5E56"} style={{marginRight:"10px"}}></FilePlus>
                     
-                    <Text size={"4"} weight={"medium"} style={{fontFamily:"Inter",color:btn.b5?"#FFFFFF":"#6B5E56"}}>
+                    <Text size={"4"} weight={"medium"} style={{fontFamily:"Inter",color:Active('/pages/forms/expenses')?"#FFFFFF":"#6B5E56"}}>
                         Create Expense
                     </Text>  
                         
@@ -222,38 +233,38 @@ export default function Navbar({children}:{children: React.ReactNode;}){
             </div>
             <div style={{width:"100%",height:"fit-content",display:"flex",padding:"10px"}}>
                 <button onClick={()=>{route.push('/pages/forms/expenses/fetch');setact(false);click('b6')}} style={{
-                    cursor:"pointer",padding:"6px",borderRadius:"5px",gap:"5px",border:btn.b6?"none":"solid 1px #DEDAD4",
+                    cursor:"pointer",padding:"6px",borderRadius:"5px",gap:"5px",border:Active('/pages/forms/expenses/fetch')?"none":"solid 1px #DEDAD4",
                     justifyContent:"left",display:"flex",flexDirection:"row",alignItems:"center",
-                    backgroundColor:btn.b6?"#742C38":"#FFF9F0",width:"240px",height:"fit-content"}}>
-                            <FileLineChart color={btn.b6?"#FFFFFF":"#6B5E56"} style={{marginRight:"10px"}}></FileLineChart>
+                    backgroundColor:Active('/pages/forms/expenses/fetch')?"#742C38":"#FFF9F0",width:"240px",height:"fit-content"}}>
+                            <FileLineChart color={Active('/pages/forms/expenses/fetch')?"#FFFFFF":"#6B5E56"} style={{marginRight:"10px"}}></FileLineChart>
                     
-                    <Text size={"4"} weight={"medium"} style={{fontFamily:"Inter",color:btn.b6?"#FFFFFF":"#6B5E56"}}>
+                    <Text size={"4"} weight={"medium"} style={{fontFamily:"Inter",color:Active('/pages/forms/expenses/fetch')?"#FFFFFF":"#6B5E56"}}>
                        Fetch Expense
                     </Text>  
                         </button>
             </div>
              <div style={{width:"100%",height:"fit-content",display:"flex",padding:"10px"}}>
                 <button onClick={()=>{route.push('/pages/forms/sales');setact(false);click('b7')}} style={{
-                    cursor:"pointer",padding:"6px",borderRadius:"5px",gap:"5px",border:btn.b7?"none":"solid 1px #DEDAD4",
+                    cursor:"pointer",padding:"6px",borderRadius:"5px",gap:"5px",border:Active('/pages/forms/sales')?"none":"solid 1px #DEDAD4",
                     justifyContent:"left",display:"flex",flexDirection:"row",alignItems:"center",
-                    backgroundColor:btn.b7?"#742C38":"#FFF9F0",width:"240px",height:"fit-content"}}>
+                    backgroundColor:Active('/pages/forms/sales')?"#742C38":"#FFF9F0",width:"240px",height:"fit-content"}}>
                         
-                        <FilePlus color={btn.b7?"#FFFFFF":"#6B5E56"} style={{marginRight:"10px"}}></FilePlus>
+                        <FilePlus color={Active('/pages/forms/sales')?"#FFFFFF":"#6B5E56"} style={{marginRight:"10px"}}></FilePlus>
                     
-                    <Text size={"4"} weight={"medium"} style={{fontFamily:"Inter",color:btn.b7?"#FFFFFF":"#6B5E56"}}>
+                    <Text size={"4"} weight={"medium"} style={{fontFamily:"Inter",color:Active('/pages/forms/sales')?"#FFFFFF":"#6B5E56"}}>
                        Create Sales
                     </Text>
                        </button>
             </div>
-             <div style={{width:"100%",height:"100%",display:"flex",padding:"10px"}}>
+             <div style={{width:"100%",height:"fit-content",display:"flex",padding:"10px"}}>
                 <button onClick={()=>{route.push('/pages/forms/sales/fetch');setact(false);click('b8')}} style={{
-                    cursor:"pointer",padding:"6px",borderRadius:"5px",gap:"5px",border:btn.b8?"none":"solid 1px #DEDAD4",
+                    cursor:"pointer",padding:"6px",borderRadius:"5px",gap:"5px",border:Active('/pages/forms/sales/fetch')?"none":"solid 1px #DEDAD4",
                     justifyContent:"left",display:"flex",flexDirection:"row",alignItems:"center",
-                    backgroundColor:btn.b8?"#742C38":"#FFF9F0",width:"240px",height:"fit-content"}}>
+                    backgroundColor:Active('/pages/forms/sales/fetch')?"#742C38":"#FFF9F0",width:"240px",height:"fit-content"}}>
                     
-                    <FileLineChart color={btn.b8?"#FFFFFF":"#6B5E56"} style={{marginRight:"10px"}}></FileLineChart>
+                    <FileLineChart color={Active('/pages/forms/sales/fetch')?"#FFFFFF":"#6B5E56"} style={{marginRight:"10px"}}></FileLineChart>
                     
-                    <Text size={"4"} weight={"medium"} style={{fontFamily:"Inter",color:btn.b8?"#FFFFFF":"#6B5E56"}}>
+                    <Text size={"4"} weight={"medium"} style={{fontFamily:"Inter",color:Active('/pages/forms/sales/fetch')?"#FFFFFF":"#6B5E56"}}>
                        Fetch Sales
                     </Text></button>
             </div>
@@ -282,17 +293,19 @@ Logging Out
                 
             </div>
             </div>
-            <div style={{display:"flex",alignItems:"center",width:"100%",height:"80px",gap:"5px"}}>
-                <div style={{marginLeft:"15px",width:"fit-content",padding:"5px",borderRadius:"10px",backgroundColor:"#dbdbdb",display:"flex",alignItems:"center",justifyContent:"center",cursor:"pointer"}}>
+            <div className="header" style={{display:"flex",alignItems:"center",width:"100%",height:"60px",gap:"5px",flexShrink:0,borderBottom:"1px black solid"}}>
+                <div style={{marginLeft:"15px",width:"fit-content",padding:"5px",borderRadius:"10px",
+                    backgroundColor:"#dbdbdb",
+                    display:"flex",alignItems:"center",justifyContent:"center",cursor:"pointer"}}>
                 <SidebarOpen  color="#742C38" size={"30"} onClick={()=>setact(true)}></SidebarOpen>
                 
                 </div>
-                <div style={{display:"flex",width:"100%",justifyContent:"right",marginRight:"10px",alignItems:"center"}}>
+                <div style={{display:"flex",width:"100%",justifyContent:"right",marginRight:"20px",alignItems:"center"}}>
                 <Head_text>Butchery Management System</Head_text>
                 </div>
             </div>  
-            <div style={{padding:"5px",borderTop:"1px solid black"}}>
-                <div style={{marginLeft:"15px",}}>
+            <div style={{flex:1, overflowY:"auto", padding:"5px"}}>
+                <div style={{marginLeft:"15px"}}>
                 {children}
                 </div>
             </div>  
