@@ -32,7 +32,7 @@ export function Input({placeholder}:{placeholder:string}){
 }
 export function Label({children}:{children: React.ReactNode}){
     return(
-        <Text weight={"medium"} size={"3"} style={{fontFamily:"Inter",color:"#282420"}}>
+        <Text weight={"medium"} size={"3"} style={{fontFamily:"Inter",color:"#282420",letterSpacing:"1px"}}>
             {children}
         </Text>
     )
