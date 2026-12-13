@@ -39,7 +39,7 @@ services:
       - frontend
       - backend
 
-network:
+networks:
     butchery_network:
       driver: bridge
     
