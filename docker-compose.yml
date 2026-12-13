@@ -35,7 +35,7 @@ services:
       - "8004:80"
     networks:
       - butchery_network
-    interdepends:
+    depends_on:
       - frontend
       - backend
 
