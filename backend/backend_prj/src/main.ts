@@ -3,7 +3,7 @@ import { AppModule } from './app.module.js';
 import { ValidationPipe } from '@nestjs/common';
 async function bootstrap() {
   const cors_config={
-  origin:[process.env.FRONTEND_URL||"http://localhost:8018","http://localhost:3000",],
+  origin:[process.env.FRONTEND_URL||"http://frontend:80","http://localhost:3000",],
   methods:["GET","POST","PUT"],
   allowedHeaders:["Authorization","Content-Type"],
   credentials:true
@@ -17,6 +17,6 @@ async function bootstrap() {
     })
   )
  
-  await app.listen(process.env.PORT ?? 3000);
+  await app.listen(process.env.PORT_ ?? 3000);
 }
 await bootstrap();
