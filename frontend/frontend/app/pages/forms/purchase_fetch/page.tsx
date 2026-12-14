@@ -41,7 +41,17 @@ async function Fetch(){
         <Child_text>View butchery Purchase below</Child_text>
         </div>
     <div className="tc">
-       {fetched.map((da:[],key:number)=>(
+       {fetched.map((da:[
+        id: 0,first_name: "",last_name: "",
+        meat: "",
+        quantity: 0,
+        total_cost: 0,
+        total_paid: 0,
+        balance: 0,
+        status: "",
+        created: "",
+        completed: ""
+       ],key:number)=>(
         <Card key={key}>
             <div style={{display:'flex',flexDirection:"row",marginBottom:"5px"}}>
                 <Text size={"1"}>Created on {new Date(da[9]).toLocaleDateString('us',{month:"numeric",day:"numeric",year:"numeric"})}</Text>
@@ -168,7 +178,17 @@ async function Fetch(){
             </Table.Row>
         </Table.Header>
         <Table.Body style={{height:"100%"}}>
-            {fetched.map((da:[],key:number)=>(
+            {fetched.map((da:[
+        id: 0,first_name: "",last_name: "",
+        meat: "",
+        quantity: 0,
+        total_cost: 0,
+        total_paid: 0,
+        balance: 0,
+        status: "",
+        created: "",
+        completed: ""
+       ],key:number)=>(
             <Table.Row key={key}>
             {da.map((va:string|number,key:number)=>(
                 <Table.Cell key={key}>
