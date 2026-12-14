@@ -7,7 +7,17 @@ import { createPortal } from "react-dom"
 import { Label } from "./text"
 import { final_ax } from "./axios"
 import "../app/pages/forms/purchase_fetch/pg.css"
-export default function Update({ items }: { items: [] }) {
+export default function Update({ items }: { items: [
+        id: 0,first_name: "",last_name: "",
+        meat: "",
+        quantity: 0,
+        total_cost: 0,
+        total_paid: 0,
+        balance: 0,
+        status: "",
+        created: "",
+        completed: ""
+       ] }) {
   const [act, setAct] = useState(false)
   const [mounted, setMounted] = useState(false)
 
