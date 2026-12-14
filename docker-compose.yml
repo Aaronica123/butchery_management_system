@@ -1,9 +1,9 @@
 services:
-  frontend:
+  btfrontend:
     build:
       context: ./frontend/frontend
       dockerfile: Dockerfile
-    container_name: frontend
+    container_name: btfrontend
     ports:
       - "3005:3000"
     expose:
@@ -13,20 +13,20 @@ services:
     networks:
       - butchery_network
 
-  backend:
+  btbackend:
     build:
       context: ./backend/backend_prj
       dockerfile: Dockerfile
-    container_name: backend
+    container_name: btbackend
     expose:
-    - "3001"
+    - "3000"
     ports:
-      - "3006:3001"
+      - "3006:3000"
     env_file:
       - .env
     networks:
       - butchery_network
-  nginx:
+  btnginx:
     build:
       context: .
       dockerfile: Dockerfile
@@ -36,8 +36,8 @@ services:
     networks:
       - butchery_network
     depends_on:
-      - frontend
-      - backend
+      - btfrontend
+      - btbackend
 
 networks:
     butchery_network:
