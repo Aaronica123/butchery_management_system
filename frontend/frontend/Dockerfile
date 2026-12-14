@@ -1,9 +1,8 @@
 FROM node:latest as build
 WORKDIR /app
 COPY package*.json ./
+RUN npm install
 COPY . .
 EXPOSE 3000
-RUN npm install
 RUN npm run build
-RUN npm start
-
+CMD [ "npm","run","start" ]
