@@ -3,6 +3,10 @@ export class UpdatePurchaseDto {
     @IsNumber()
 
     paid: Number;
+    @IsNumber()
+
+    balance: Number;
+
 
     @IsString()
     state: String;
