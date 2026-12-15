@@ -4,7 +4,7 @@ import { final_ax } from "@/components/axios";
 import { Child_text, Header, Label } from "@/components/text";
 import { Card, Text, TextField } from "@radix-ui/themes";
 import { useState } from "react"
-
+import "../vendor/vendor.css"
 export default function Submit(){
     const [form,setform]=useState({cash:0,mpesa:0});
     const change=(e:React.ChangeEvent<HTMLInputElement>)=>{
@@ -34,7 +34,7 @@ export default function Submit(){
             <Header>Create Sales</Header>
             <Child_text>Create Your Sales Today</Child_text>
         </div>
-            <Card size={"2"} style={{width:"560px",display:"flex",flexDirection:"column",gap:"15px"}}>
+            <Card size={"2"} className="card">
                 <div style={{width:'100%',display:"flex",flexDirection:'column',gap:"5px"}}>
                 <Label>Cash</Label>
                <TextField.Root size={"3"} variant="surface" color="plum" 
