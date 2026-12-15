@@ -61,7 +61,8 @@ export default function Update({ items }: { items: [
         paid:total.total,
         created:items[9],
         meat_type:items[3],
-        state:state.select
+        state:state.select,
+        balance:Number(items[7])
 
     })
     if(data.status==200||data.status==201){

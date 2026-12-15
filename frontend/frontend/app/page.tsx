@@ -11,6 +11,8 @@ import { ArrowLeft, ArrowRight, Bell, Eye, SquareExclamationPoint } from "lucide
 import { Text } from "@radix-ui/themes";
 import { toast } from "sonner";
 import { useRouter } from "next/navigation";
+import im1 from "./meat1.png"
+import "./login.css"
 export default function Home() {
   const [load,setload]=useState(false);
   const [value,setvalue]=useState({email:"",password:""});
@@ -62,11 +64,12 @@ export default function Home() {
   <div style={{width:"100vw",height:"100vh",display:"flex",background:"#FAF9F6",flexDirection:"row"}}>
 
   <div style={{width:"100%",height:"100%",justifyContent:"center",alignItems:"center",display:"flex",flexDirection:"column"}}>
-  <div style={{width:"500px",height:"fit-content",display:"flex",flexDirection:"column"}}>
+  <div className="header">
   <Head_text>Butchery Management System</Head_text>
   <Child_text>Located along kiambu Road</Child_text>
   </div>  
-  <div style={{width:"500px",height:"500px",justifyContent:"center",display:"flex",flexDirection:"column",gap:"25px"}}>
+  <div className="form">
+    {/* <Card size={"3"} style={{width:"100%",gap:"15px",display:'flex',flexDirection:"column"}}> */}
   <div style={{width:"100%",height:"fit-content",display:"flex",flexDirection:"column",gap:"5px"}}>
   <Header>Welcome Back</Header>
   <Child_text>Sign In Today</Child_text>
@@ -111,15 +114,38 @@ Sign In
     </button>
   </div>
   {/* <button type="button" onClick={submit}>Login</button> */}
-  <Link href={"/pages/dashboard"}>Nav</Link>
+  {/* <Link href={"/pages/dashboard"}>Nav</Link> */}
+  {/* </Card> */}
   </div>
   </div>
-  <div
-  style={{width:"100%",height:"100%",position: "relative"}}>
-  <div style={{width:"100%",borderTopLeftRadius:"20px",borderBottomLeftRadius:"20px",height:"100%",backgroundImage:"url('meat1.png')",opacity:"90%",backgroundSize:"cover",backgroundPosition:"center",backgroundRepeat:"no-repeat"}}>
 
+ <div className="image_div">
+        
+        <div
+  style={{
+    
+    marginBottom:"-10px",
+    width: "100%",
+    height: "100%",
+    display: "flex",
+    flexDirection: "column",
+    border:"none",
+
+    // --- header background image design (the only change) ---
+    backgroundColor: "#F8F3EE",
+    backgroundImage: `
+      
+      linear-gradient(rgba(43, 37, 31, 0.35), rgba(234, 125, 15, 0.35)),
+      url(${"./meat1.png"})
+    `,
+    backgroundRepeat: "no-repeat",
+    backgroundPosition: "right top",
+    backgroundSize: "100% 100%, 100% 100%, 100% 100%, 100% auto",
+  }}
+>
+</div>
   </div>
-   <div
+   {/* <div
     style={{
       position: "absolute",
       top: 0,
@@ -131,8 +157,8 @@ Sign In
       background:
         "radial-gradient(ellipse at center, rgba(0,0,0,0) 50%, rgba(101, 67, 33, 0.9) 100%)",
     }}
-  ></div>
-  </div>
+  ></div> */}
+
   </div>
   </>
   )
