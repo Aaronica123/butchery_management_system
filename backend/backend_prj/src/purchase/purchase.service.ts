@@ -26,7 +26,7 @@ export class PurchaseService {
         return data;
     }
     async data_fetch(){
-        const {data,error}=await this.db.client.schema("butchery_schema").from("purchase").select("*").order("created",{ascending:true});
+        const {data,error}=await this.db.client.schema("butchery_schema").from("purchase").select("*").order("created",{ascending:false});
         if(error){
             throw new Error(error.message)
         }
@@ -52,7 +52,7 @@ export class PurchaseService {
 
         }
         else{
-            const{data,error}=await this.db.client.schema("butchery_schema").from("purchase").update({total_paid:bd.paid,balance:(Number(bd.cost)-Number(bd.paid)),completed:new Date().toLocaleString()})
+            const{data,error}=await this.db.client.schema("butchery_schema").from("purchase").update({total_paid:((Number(bd.cost)-Number(bd.balance))+Number(bd.paid)),balance:(Number(bd.cost)-Number(bd.paid)),completed:new Date().toLocaleString()})
             .eq('created',bd.created).in('meat',[bd.meat_type]).select();
             console.log(data);
             console.log(error);
