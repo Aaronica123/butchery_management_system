@@ -1,12 +1,15 @@
 
 "use client"
-import { Card,TextField,Text } from "@radix-ui/themes";
+import { Card,TextField,Text,Spinner } from "@radix-ui/themes";
 import { final_ax } from "./axios";
 import { useState } from "react"
 import Head_text, { Child_text, Label,Header } from "./text";
+import "../app/pages/forms/vendor/vendor.css"
+import "./submit.css"
 export default function Submit({row}:{row:[]}){
     const [form,setform]=useState({quantity:0})
     const [val,setvalue]=useState(row);
+    const[load,setload]=useState(false)
     const[ar,setar]=useState({first_name:"",last_name:"",full_name:"",meat:"",amount:0})
     const arr_change=(e:React.ChangeEvent<HTMLSelectElement>)=>{
         const{name,value}=e.target;
@@ -58,6 +61,9 @@ export default function Submit({row}:{row:[]}){
     //     fetch1();
     // },[])
     const submit=async()=>{
+        try {
+            
+        
         console.log(form)
         const data=await final_ax.post("/purchase/create",{
             first_name:ar.first_name,
@@ -73,6 +79,9 @@ export default function Submit({row}:{row:[]}){
         else{
             throw new Error(data.data);
         }
+        } catch (error) {
+            alert("An error occured")
+        }
     }
 
     return(<>
@@ -81,8 +90,8 @@ export default function Submit({row}:{row:[]}){
         <Header>Create Purchase</Header>
         <Child_text>Create purchases for butchery system using form below</Child_text>
     </div>
-        <Card size={"2"} style={{width:"560px",display:'flex',flexDirection:"column", gap:"8px"}}>
-        <div style={{width:"100%",display:'flex',flexDirection:"row",height:"fit-content",gap:"5px"}}>
+        <Card size={"2"} className="card">
+        <div className="submit_div">
         <div style={{width:"100%",gap:"3px",display:'flex',flexDirection:"column",height:"fit-content"}}>
         <Label> Choose  Supplier</Label>    
         <select onChange={arr_change} name="full_name">
@@ -144,8 +153,17 @@ export default function Submit({row}:{row:[]}){
         <div style={{width:"100%",display:"flex"}}>
     <button
     type="button" onClick={submit}
-    style={{width:"132px",padding:"5px",borderRadius:"5px",border:"1px solid black",cursor:"pointer",background:"#742C38"}}>
+    style={{width:"132px",padding:"5px",borderRadius:"5px",border:"1px solid black",cursor:"pointer",background:load?"whitesmoke":"#742C38"}}>
+        {load?<div style={{display:'flex',flexDirection:"row",justifyContent:"center",alignItems:"center", gap:"5px"}}>
+        <Spinner></Spinner>
+      <Text size={"3"} weight={"medium"} style={{fontFamily:"Inter",color:"black"}}>
+Submitting
+
+      </Text>
+      </div>:
+        
         <Text style={{color:"white"}}>Submit</Text>
+}
     </button>
   </div>
         </Card>
