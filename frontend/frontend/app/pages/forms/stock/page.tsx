@@ -3,6 +3,7 @@ import { useState } from "react"
 import { final_ax } from "@/components/axios";
 import { Card, Select, Theme,TextField,Text,Spinner } from "@radix-ui/themes";
 import Head_text, { Child_text1,Child_text, Label,Header } from "@/components/text";
+import "../vendor/vendor.css"
 export default function Stock_form(){
     const [form,setform]=useState({wasted:0,received:0,sold:0,transfered:0})
     const[meat,setmeat]=useState({meat:""})
@@ -63,7 +64,7 @@ return(
     <Header>Create Stock</Header>
     <Child_text>Create stock using the following form</Child_text>
 </div>
-<Card size={"2"} style={{width:"560px",display:'flex',flexDirection:"column", gap:"8px"}}>
+<Card size={"2"} className="card">
 <div style={{width:"100%",gap:'3px',display:'flex',flexDirection:"column",height:"fit-content"}}> 
 <Label>Select Meat</Label>    
 <select name="meat" onChange={meat_change} style={{width:"100%",padding:"5px"}}>

@@ -4,7 +4,7 @@ import { final_ax } from "@/components/axios";
 import Head_text, { Child_text1, Label,Header } from "@/components/text";
 import { Card,TextField,Text } from "@radix-ui/themes";
 import { useState } from "react"
-
+import "../vendor/vendor.css"
 export default function Expense_form(){
     const[form,setform]=useState({rent:0,packaging:0,transport:0,wages:0,gas:0,electricty:0})
 
@@ -38,7 +38,7 @@ export default function Expense_form(){
             <Header>Create Expenses</Header>
             <Child_text1>Use the form below to create expenses</Child_text1>
         </div>
-        <Card size={"2"} style={{width:"560px",gap:"10px",display:"flex",flexDirection:"column"}}>
+        <Card size={"2"} className="card">
         <div style={{width:"100%",gap:'3px',display:'flex',flexDirection:"column",height:"fit-content"}}>
         <Label>Rent</Label>
         <TextField.Root size={"3"} variant="surface" color="plum" 
