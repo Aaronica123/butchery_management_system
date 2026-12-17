@@ -37,9 +37,13 @@ export default function Home() {
   Success Login
   <Child_text1>User Authenticated</Child_text1>
   </div>
-  </div>,{position:"top-right",action:{label:"Close",onClick:()=>{}},actionButtonStyle:{background:"#D6C9C0",color:"#742C38",},style:{background:"#FAF9F6",border:"1px solid #DEDAD4"}});
+  </div>,{
+    position:"top-right",action:{label:"Close",onClick:()=>{}},actionButtonStyle:{background:"#D6C9C0",color:"#742C38",},style:{background:"#FAF9F6",border:"1px solid #DEDAD4"
+
+    }});
  
        route.push("/pages/dashboard");
+       route.refresh();
       return data.user;
     }
     if(error){
@@ -64,7 +68,7 @@ export default function Home() {
   <div style={{width:"100vw",height:"100vh",display:"flex",background:"#FAF9F6",flexDirection:"row"}}>
 
   <div style={{width:"100%",height:"100%",justifyContent:"center",alignItems:"center",display:"flex",flexDirection:"column"}}>
-  <div className="header">
+  <div className="header_login">
   <Head_text>Butchery Management System</Head_text>
   <Child_text>Located along kiambu Road</Child_text>
   </div>  
