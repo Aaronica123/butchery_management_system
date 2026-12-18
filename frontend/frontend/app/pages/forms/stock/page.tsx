@@ -84,15 +84,14 @@ return(
 {/* <input name="sold" value={form.sold} placeholder="Enter value" type="number" onChange={change}></input> */}
 </div>
 
-<div style={{width:"100%",gap:'3px',display:'flex',flexDirection:"column",height:"fit-content"}}>
+{/* <div style={{width:"100%",gap:'3px',display:'flex',flexDirection:"column",height:"fit-content"}}>
 <Label>Transfered Meat</Label>    
-{/* <label>Transfered Meat</label> */}
+
 <TextField.Root size={"3"} variant="surface" color="plum" 
                name="transfered" onChange={change} value={form.transfered} placeholder="Enter value" type="number"
   style={{width:"100%",fontFamily:"Inter"}}></TextField.Root>
-{/* <input name="transfered" onChange={change} value={form.transfered} placeholder="Enter value" type="number"></input> */}
 
-</div>
+</div> */}
 <div style={{width:"100%",gap:'3px',display:'flex',flexDirection:"column",height:"fit-content"}}>
 <Label>Wasted Meat</Label>
 <TextField.Root size={"3"} variant="surface" color="plum" 
@@ -101,14 +100,13 @@ return(
 {/* <input name="wasted" onChange={change} value={form.wasted} placeholder="Enter value" type="number"></input> */}
 </div>
 
-<div style={{width:"100%",gap:'3px',display:'flex',flexDirection:"column",height:"fit-content"}}>
+{/* <div style={{width:"100%",gap:'3px',display:'flex',flexDirection:"column",height:"fit-content"}}>
 <Label>Received Meat</Label>
 
 <TextField.Root size={"3"} variant="surface" color="plum" 
                name="received" onChange={change} value={form.received} placeholder="Enter value" type="number"
   style={{width:"100%",fontFamily:"Inter"}}></TextField.Root>
-{/* <input name="received" onChange={change} value={form.received} placeholder="Enter value" type="number"></input> */}
-</div>
+</div> */}
 <div style={{width:"100%",display:"flex"}}>
     <button
     type="button" onClick={submit}
