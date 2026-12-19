@@ -5,9 +5,10 @@ import { Theme } from "@radix-ui/themes/dist/cjs/index.js";
 import { Button } from "@radix-ui/themes";
 import { Child_text, Child_text1, Header } from "@/components/text";
 import { Text } from "@radix-ui/themes";
-import { ArrowBigDownDash, ArrowDownRight, ArrowDownUp, ArrowUpAZ, ArrowUpRight } from "lucide-react";
+import { ArrowBigDownDash, ArrowDownRight, ArrowDownUp, ArrowUpAZ, ArrowUpRight, AwardIcon } from "lucide-react";
 import { val } from "@/components/supabase";
 import { Suspense } from "react";
+import { connection } from "next/server";
 export default function Render(){
     return(
         <Suspense fallback={<p>Fetching</p>}>
@@ -16,7 +17,33 @@ export default function Render(){
     )
 }
 async function Dashboard(){
+    await connection();
+    const trans=await val.schema("butchery_schema").from("main_branch").select("meat,transfered").eq("created",new Date().toLocaleDateString()).filter("transfered","gt",0);
+    console.log(trans)
+    const trans_dis=trans?.data?.map((v)=>Object.values(v));
     const data=await val.schema("butchery_schema").from("total").select("*")
+    const diff=await val.schema("butchery_schema").from("new_view").select("stock_total,sales_total,diff").eq("dt",new Date().toLocaleDateString()).limit(1);
+    console.log(diff);
+    const ex=await val.schema("butchery_schema").from("expenses").select("total").eq("created",new Date().toLocaleDateString());
+    const dis_exp=ex?.data?.map((v)=>Object.values(v))
+    console.log(dis_exp)
+    const y=await val.schema("butchery_schema").from("main_branch").select("meat,sold").eq("created",new Date().toLocaleDateString())
+    console.log(y.data)
+    const mt=y?.data?.map((v)=>Object.values(v))
+    console.log(mt)
+    const p=diff?.data;
+    console.log(p?.length)
+    console.log(p?.[0])
+    const cur=await val.schema("butchery_schema").from("main_branch").select("created").limit(1).order("created",{ascending:false})
+    console.log(cur)
+    let arr=[{meat: "", closing: 0, created: ''}]
+    const stock= await val.schema("butchery_schema").rpc("get_unique_col")
+    console.log(stock.data)
+    arr=stock?.data
+    
+    const final=arr.map((v1)=>Object.values(v1))
+    console.log(final)
+    
     console.log(data.data?.[0])
    if(data.data){
 
@@ -31,6 +58,77 @@ async function Dashboard(){
                <Header>Welcome User</Header>
                <Child_text>View Todays Butchery Data</Child_text>
             </div>
+            {final.map((da,index)=>((
+                <Card key={index}>
+                <Header>{da[0].toString().toUpperCase()}</Header>
+                <Text>{da[1]}{da[0].toString()=="chicken"?"pcs":"kg"}</Text>
+
+                </Card>
+            )))}
+            {p?.length==0?<Card>
+                <Text>Sales</Text>
+                <Text>0</Text>
+                <Text>Stock Sold</Text>
+                <Text>0</Text>
+                <Text>Matching</Text>
+                <Badge color="orange">0</Badge>
+            </Card>:<Card style={{display:"flex",flexDirection:"column",gap:"10px"}}>
+                <div style={{display:'flex',flexDirection:"column"}}>
+                <Text>Sales Amount</Text>
+                <Text style={{display:"flex"}}>{Number(p?.[0].sales_total)} Ksh</Text>
+                </div>
+                 <div style={{display:'flex',flexDirection:"column"}}>
+                <Text>Stock Amount</Text>
+                <Text style={{display:"flex"}}>{Number(p?.[0].stock_total)} Ksh</Text>
+                </div>
+                <div  style={{display:"flex",flexDirection:"column",width:"100%"}}>
+                    <Text>Stock Sold</Text>    
+                
+                <div style={{display:"flex",flexDirection:"row"}}>
+                
+                {mt?.map((y,index)=>((
+                    <div key={index} style={{display:"flex",flexDirection:"column",justifyContent:"space-evenly",width:"100%"}}>
+                        <Text>{y[0]}</Text>
+                        <Text style={{display:"flex"}}>{y[1]} {y[0]=="chicken"?"pcs":"kg"}</Text>
+                    </div>
+                )))}
+                </div>
+                </div>
+                <div style={{display:"flex",flexDirection:'column'}}>
+                    <Text>Transfered</Text>
+                 <div style={{display:"flex",flexDirection:'row'}}>
+                {
+                    trans_dis?.map((v,index)=>((
+                       
+                        <div key={index} style={{display:"flex",flexDirection:"column",justifyContent:"space-evenly",width:"100%"}}>
+                        <Text>{v[0]}</Text>
+                        <Text style={{display:"flex"}}>{v[1]} {v[0]=="chicken"?"pcs":"kg"}</Text>
+                    </div>
+                    )))
+                }
+                </div>
+                </div>
+                {Number(dis_exp?.length)>0?
+               
+                     dis_exp?.map((v,index)=>((
+                        <div key={index} style={{display:"flex",flexDirection:"column",justifyContent:"space-evenly",width:"100%"}}>
+                         <Text>Expenses</Text>
+                        <Text style={{display:"flex"}}>{v[0]} Ksh</Text>
+                        </div>
+                    )))
+                    :
+                     <div style={{display:"flex",flexDirection:"column",justifyContent:"space-evenly",width:"100%"}}>
+                      <Text>Expenses</Text>
+                       <Text style={{display:"flex"}}>0 Ksh</Text>
+                      </div> }
+                
+                 <div style={{display:'flex',flexDirection:"column"}}>
+                <Text>Sales Difference</Text>    
+                <Badge color="orange">
+                    {Number(p?.[0].diff)} Ksh
+                </Badge>
+                </div>
+                </Card>}
             <div style={{width:"100%",height:"fit-content",display:"flex",flexDirection:"column",gap:"8px"}}>
             <div style={{width:"100%",height:"fit-content",gap:"5px",display:"flex"}}>
                 <Card size={"1"} variant="classic" style={{width:"100%",display:"flex",flexDirection:"column",alignItems:"flex-end"}}>
