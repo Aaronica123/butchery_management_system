@@ -7,12 +7,11 @@ export class ExpensesService {
 
     async update(bd:ExpenseDto){
          const d=await this.client.client.schema("butchery_schema").from("expenses").select(
-            "water,wages,gas,packaging,transport,rent,electricity"
+            "wages,gas,packaging,transport,rent,electricity"
          ).eq("created",new Date().toLocaleDateString());
          if(Number(d.data?.length)>0){
         const{data,error}=await this.client.client.schema("butchery_schema").from("expenses").upsert({
         electricity:bd.electricity+d?.data?.[0].electricity,
-        water:bd.water+d?.data?.[0].water,
         wages:bd.wages+d?.data?.[0].wages,
         gas:bd.gas+d?.data?.[0].gas,
         packaging:bd.packaging+d?.data?.[0].packaging,
@@ -32,7 +31,6 @@ export class ExpensesService {
     else{
          const{data,error}=await this.client.client.schema("butchery_schema").from("expenses").upsert({
         electricity:bd.electricity,
-        water:bd.water,
         wages:bd.wages,
         gas:bd.gas,
         packaging:bd.packaging,
