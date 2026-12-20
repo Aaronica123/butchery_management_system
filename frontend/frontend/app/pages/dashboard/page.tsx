@@ -9,6 +9,7 @@ import { ArrowBigDownDash, ArrowDownRight, ArrowDownUp, ArrowUpAZ, ArrowUpRight,
 import { val } from "@/components/supabase";
 import { Suspense } from "react";
 import { connection } from "next/server";
+import { createClient } from "@/components/auth/server";
 export default function Render(){
     return(
         <Suspense fallback={<p>Fetching</p>}>
@@ -18,6 +19,11 @@ export default function Render(){
 }
 async function Dashboard(){
     await connection();
+    
+     const da1=(await createClient()).auth.getSession();
+     const v=(await da1).data.session?.user?.user_metadata?.role;
+     console.log((await da1).data.session);
+     console.log((await da1).error?.message);
     const trans=await val.schema("butchery_schema").from("main_branch").select("meat,transfered").eq("created",new Date().toLocaleDateString()).filter("transfered","gt",0);
     console.log(trans)
     const trans_dis=trans?.data?.map((v)=>Object.values(v));
@@ -129,6 +135,7 @@ async function Dashboard(){
                 </Badge>
                 </div>
                 </Card>}
+            {v=="admin"?  
             <div style={{width:"100%",height:"fit-content",display:"flex",flexDirection:"column",gap:"8px"}}>
             <div style={{width:"100%",height:"fit-content",gap:"5px",display:"flex"}}>
                 <Card size={"1"} variant="classic" style={{width:"100%",display:"flex",flexDirection:"column",alignItems:"flex-end"}}>
@@ -173,6 +180,7 @@ async function Dashboard(){
                 
             </div>
             </div>
+            :""}  
             
 
         </div>
