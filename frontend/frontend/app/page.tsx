@@ -12,6 +12,7 @@ import { Text } from "@radix-ui/themes";
 import { toast } from "sonner";
 import { useRouter } from "next/navigation";
 import im1 from "./meat1.png"
+import Client from "@/components/auth/client";
 import "./login.css"
 export default function Home() {
   const [load,setload]=useState(false);
@@ -26,8 +27,11 @@ export default function Home() {
   const route=useRouter()
   const submit=async()=>{
     setload(true)
-    const {data,error}=await val.auth.signInWithPassword({email:String(value.email).toLowerCase(),password:value.password});
-    if(data.user){
+    const data=(await Client()).auth.signInWithPassword({email:String(value.email).toLowerCase(),password:value.password});
+    
+    if((await data).data.user){
+      console.log((await data).data.session)
+     
       setload(false)
       // alert("User was found");
        toast(
@@ -44,12 +48,12 @@ export default function Home() {
  
        route.push("/pages/dashboard");
        route.refresh();
-      return data.user;
+      return (await data).data.user;
     }
-    if(error){
+    if((await data).error){
       setload(false)
-      console.log("error is"+error.code)
-     if(error.code=="invalid_credentials"){
+      console.log("error is"+(await data).error?.code)
+     if((await data).error?.code=="invalid_credentials"){
       toast(
         <div style={{display:"flex",flexDirection:"row",alignItems:"center",gap:"10px"}}>
   <SquareExclamationPoint color="#742C38"></SquareExclamationPoint>        
@@ -60,7 +64,7 @@ export default function Home() {
   </div>,{position:"top-right",action:{label:"Close",onClick:()=>{}},actionButtonStyle:{background:"#D6C9C0",color:"#742C38",},style:{background:"#FAF9F6",border:"1px solid #DEDAD4"}});
 
  }
-      throw new Error(error.message);
+      throw new Error((await data).error?.message);
     }
   }
   return (

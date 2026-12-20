@@ -1,6 +1,7 @@
 "use client"
 
-import { final_ax } from "@/components/axios";
+
+import { client_ax } from "@/components/auth/client_axios";
 import { Child_text, Header, Label } from "@/components/text";
 import { Card, Text, TextField } from "@radix-ui/themes";
 import { useState } from "react"
@@ -15,7 +16,7 @@ export default function Submit(){
         }))
     }
     const submit=async()=>{
-        const data=await final_ax.post("/sales/create",{
+        const data=await client_ax.post("/sales/create",{
             cash:Number(form.cash),
             mpesa:Number(form.mpesa)
         });

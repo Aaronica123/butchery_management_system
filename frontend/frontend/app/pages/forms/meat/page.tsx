@@ -1,10 +1,15 @@
 "use client"
-import { final_ax } from "@/components/axios";
+
+import { client_ax } from "@/components/auth/client_axios";
 import { Child_text, Header, Label } from "@/components/text";
 import { Card, Text, TextField } from "@radix-ui/themes";
 import { useState } from "react"
 import "../vendor/vendor.css"
+import { useContext } from "react";
+import { useAuth } from "@/components/auth";
 export default function Create_meat(){
+    const v=useAuth();
+    console.log(v)
     const[data,setdata]=useState({meat:"",amount:0})
     const change=(e:React.ChangeEvent<HTMLInputElement>)=>{
         const{name,value}=e.target;
@@ -17,7 +22,7 @@ export default function Create_meat(){
     const submit=async(e:React.ChangeEvent<HTMLFormElement>)=>{
         e.preventDefault();
         console.log(data)
-        const da=await final_ax.post("/meat/create",{
+        const da=await client_ax.post("/meat/create",{
             name:data.meat,
             price:Number(data.amount)
         });
@@ -28,6 +33,13 @@ export default function Create_meat(){
             console.log(da);
             throw new Error(da.data);
         }
+    }
+    if(v.role!="admin"){
+        return(
+            <>
+            <p>You have no access</p>
+            </>
+        )
     }
     return(
         <>

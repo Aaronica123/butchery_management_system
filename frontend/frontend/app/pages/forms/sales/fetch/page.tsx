@@ -59,27 +59,5 @@ async function Fetch(){
     </Table.Root>
     </div>
      </div>
-    {/* <table>
-        <thead>
-            <tr>
-                <th>ID</th>
-                <th>Cash</th>
-                <th>Mpesa</th>
-                <th>Total</th>
-                <th>Created</th>
-            </tr>
-         </thead>
-            <tbody>
-                {fetched.map((data:[],key:number)=>(
-                    <tr key={key}>
-                    {data.map((val:number|string,key:number)=>(
-                        <td key={key}>{val}</td>
-                    ))}
-                    </tr>
-                ))}
-                
-            </tbody>
-       
-    </table> */}
     </>)
 }

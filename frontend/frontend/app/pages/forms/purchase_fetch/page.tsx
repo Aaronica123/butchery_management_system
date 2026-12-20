@@ -5,7 +5,7 @@ import { connection } from "next/server";
 import { Suspense } from "react";
 import "./pg.css"
 import Update from "@/components/update";
-
+import { createClient } from "@/components/auth/server";
 export default function Rend(){
     
     return(
@@ -16,6 +16,16 @@ export default function Rend(){
 }
 async function Fetch(){
     await connection();
+    const supabase = await createClient();
+  const { data:d1 } = await supabase.auth.getClaims();
+  console.log(d1?.claims.user_metadata)
+  if(d1?.claims.user_metadata?.role!="admin"){
+    return (
+        <>
+        <p>You have no access</p>
+        </>
+    )
+  }
     const data=await final_ax.get("/purchase/data_fetch");
     let fetched=[]
     if(data.status==200||data.status==201){
