@@ -5,7 +5,7 @@ import { Slabo_13px } from "next/font/google"
 import { useState } from "react"
 import { createPortal } from "react-dom"
 import { Label } from "./text"
-import { final_ax } from "./axios"
+import { client_ax } from "./auth/client_axios"
 import "../app/pages/forms/purchase_fetch/pg.css"
 export default function Update({ items }: { items: [
         id: 0,first_name: "",last_name: "",
@@ -56,7 +56,7 @@ export default function Update({ items }: { items: [
   }
 
   const update=async()=>{
-    const data=await final_ax.put('/purchase/update',{
+    const data=await client_ax.put('/purchase/update',{
         cost:Number(items[5]),
         paid:total.total,
         created:items[9],
