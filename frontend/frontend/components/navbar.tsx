@@ -11,6 +11,7 @@ import { toast } from "sonner";
 import { Child_text1 } from "./text";
 import { usePathname } from "next/navigation";
 import "../app/pages/forms/purchase_fetch/pg.css"
+import { useAuth } from "./auth";
 export default function Navbar({children}:{children: React.ReactNode;}){
     const path=usePathname()
     const Active=(nav:string)=>{
@@ -20,7 +21,8 @@ export default function Navbar({children}:{children: React.ReactNode;}){
             return false;
         }
     }
-    
+    const v=useAuth();
+
     const[act,setact]=useState(false)
     const route=useRouter()
     const [btn,setbtn]=useState({b1:true,b2:false,b3:false,b4:false,b5:false,b6:false,b7:false,b8:false,b9:false,b10:false})
@@ -142,6 +144,7 @@ export default function Navbar({children}:{children: React.ReactNode;}){
                     </Text>
                 </button>
             </div>
+            {v.role=="admin"?
             <div style={{width:"100%",height:"fit-content",display:"flex",padding:"10px"}}>
                 <button onClick={()=>{route.push('/pages/forms/analysis');setact(false);click('b10')}} style={{
                     cursor:"pointer",padding:"6px",borderRadius:"5px",gap:"5px",border:Active('/pages/forms/analysis')?"none":"solid 1px #DEDAD4",
@@ -154,6 +157,8 @@ export default function Navbar({children}:{children: React.ReactNode;}){
                       View Analytics
                     </Text></button>
             </div>
+            :""}
+            {v.role=="admin"?
             <div style={{width:"100%",height:"fit-content",display:"flex",padding:"10px"}}>
                 <button onClick={()=>{route.push('/pages/forms');setact(false);click('b2')}}
                   style={{
@@ -170,7 +175,8 @@ export default function Navbar({children}:{children: React.ReactNode;}){
                         
                         </button>
             </div>
-
+            :""}
+            {v.role=="admin"?
             <div style={{width:"100%",height:"fit-content",display:"flex",padding:"10px"}}>
                 <button onClick={()=>{route.push('/pages/forms/purchase_fetch');setact(false);click('b9')}}
                   style={{
@@ -187,7 +193,7 @@ export default function Navbar({children}:{children: React.ReactNode;}){
                         
                         </button>
             </div>        
-
+            :""}
             <div style={{width:"100%",height:"fit-content",display:"flex",padding:"10px"}}>
                 <button onClick={()=>{route.push('/pages/forms/stock');setact(false);click('b3')}} 
                 style={{
@@ -268,6 +274,7 @@ export default function Navbar({children}:{children: React.ReactNode;}){
                        Fetch Sales
                     </Text></button>
             </div>
+            {v.role=="admin"?
             <div style={{width:"100%",height:"fit-content",display:"flex",padding:"10px"}}>
                 <button onClick={()=>{route.push('/pages/forms/vendor');setact(false);click('b8')}} style={{
                     cursor:"pointer",padding:"6px",borderRadius:"5px",gap:"5px",border:Active('/pages/forms/vendor')?"none":"solid 1px #DEDAD4",
@@ -280,7 +287,8 @@ export default function Navbar({children}:{children: React.ReactNode;}){
                        Create Vendor
                     </Text></button>
             </div>
-
+            :""}
+            {v.role=="admin"?
              <div style={{width:"100%",height:"fit-content",display:"flex",padding:"10px"}}>
                 <button onClick={()=>{route.push('/pages/forms/meat');setact(false);click('b8')}} style={{
                     cursor:"pointer",padding:"6px",borderRadius:"5px",gap:"5px",border:Active('/pages/forms/meat')?"none":"solid 1px #DEDAD4",
@@ -294,7 +302,7 @@ export default function Navbar({children}:{children: React.ReactNode;}){
                     </Text>
                     </button>
             </div>
-            
+            :""}
             
             </div>
             
