@@ -1,7 +1,7 @@
 
 "use client"
 import { Card,TextField,Text,Spinner } from "@radix-ui/themes";
-import { final_ax } from "./axios";
+import { client_ax } from "@/components/auth/client_axios";
 import { useState } from "react"
 import Head_text, { Child_text, Label,Header } from "./text";
 import "../app/pages/forms/vendor/vendor.css"
@@ -65,7 +65,7 @@ export default function Submit({row}:{row:[]}){
             
         
         console.log(form)
-        const data=await final_ax.post("/purchase/create",{
+        const data=await client_ax.post("/purchase/create",{
             first_name:ar.first_name,
             last_name:ar.last_name,
             meat:ar.meat,
