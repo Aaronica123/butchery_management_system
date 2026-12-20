@@ -1,6 +1,7 @@
 "use client"
 
-import { final_ax } from "@/components/axios";
+
+import { client_ax } from "@/components/auth/client_axios";
 import Head_text, { Child_text1, Label,Header } from "@/components/text";
 import { Card,TextField,Text } from "@radix-ui/themes";
 import { useState } from "react"
@@ -16,7 +17,7 @@ export default function Expense_form(){
         }))
     }
     const submit=async()=>{
-        const data=await final_ax.post("/expenses/create",{
+        const data=await client_ax.post("/expenses/create",{
             rent:Number(form.rent),
             packaging:Number(form.packaging),
             transport:Number(form.transport),
