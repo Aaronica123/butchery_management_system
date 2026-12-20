@@ -1,10 +1,12 @@
 "use client";
 import { useState } from "react"
-import { final_ax } from "@/components/axios";
 import { Card, Select, Theme,TextField,Text,Spinner } from "@radix-ui/themes";
 import Head_text, { Child_text1,Child_text, Label,Header } from "@/components/text";
 import "../vendor/vendor.css"
+import { client_ax } from "@/components/auth/client_axios";
+import { useAuth } from "@/components/auth";
 export default function Stock_form(){
+    const v=useAuth()
     const [form,setform]=useState({wasted:0,received:0,sold:0,transfered:0})
     const[meat,setmeat]=useState({meat:""})
     const[load,setload]=useState(false)
@@ -27,7 +29,7 @@ export default function Stock_form(){
             setload(true)
         
         console.log(form)
-        const data=await final_ax.post("/main-branch/create",{
+        const data=await client_ax.post("/main-branch/create",{
             transfered:Number(form.transfered),
             received:Number(form.received),
             sold:Number(form.sold),
@@ -99,14 +101,15 @@ return(
   style={{width:"100%",fontFamily:"Inter"}}></TextField.Root>
 {/* <input name="wasted" onChange={change} value={form.wasted} placeholder="Enter value" type="number"></input> */}
 </div>
-
-{/* <div style={{width:"100%",gap:'3px',display:'flex',flexDirection:"column",height:"fit-content"}}>
+{v.role=="admin"?
+<div style={{width:"100%",gap:'3px',display:'flex',flexDirection:"column",height:"fit-content"}}>
 <Label>Received Meat</Label>
 
 <TextField.Root size={"3"} variant="surface" color="plum" 
                name="received" onChange={change} value={form.received} placeholder="Enter value" type="number"
   style={{width:"100%",fontFamily:"Inter"}}></TextField.Root>
-</div> */}
+</div>
+:""}
 <div style={{width:"100%",display:"flex"}}>
     <button
     type="button" onClick={submit}
