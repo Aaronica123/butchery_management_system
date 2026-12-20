@@ -6,10 +6,15 @@ import { Beef, CircleDollarSign, User, UserPlus } from "lucide-react";
 import { useState } from "react"
 import { useMemo } from "react";
 import "./vendor.css"
-import { final_ax } from "@/components/axios";
+import { client_ax } from "@/components/auth/client_axios";
+import { useAuth } from "@/components/auth";
 export default function Create_Vendor(){
+    
+
     const[data,setdata]=useState({first_name:"",last_name:"",amount:0})
     const [meat,setmeat]=useState("Beef")
+    const v=useAuth()
+    
     const input_change=(e:React.ChangeEvent<HTMLInputElement>)=>
         {
             const{name,value}=e.target;
@@ -22,7 +27,7 @@ export default function Create_Vendor(){
     const create=async(e:React.ChangeEvent<HTMLFormElement>)=>{
         try{
             e.preventDefault();
-        const res=await final_ax.post("/vendor/create",{
+        const res=await client_ax.post("/vendor/create",{
             first_name:data.first_name,
             last_name:data.last_name,
             amount:Number(data.amount),
@@ -65,6 +70,13 @@ export default function Create_Vendor(){
             return 100;
         }
     },[data])
+    if(v.role!="admin"){
+        return(
+            <>
+            <p>You have no access</p>
+            </>
+        )
+    }
     return(
         <>
         <div style={{display:"flex",flexDirection:"column",width:"100%",height:"100%"}}>
