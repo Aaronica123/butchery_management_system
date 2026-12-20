@@ -79,7 +79,7 @@ return(
 </div>
 <div style={{width:"100%",gap:'3px',display:'flex',flexDirection:"column",height:"fit-content"}}>
 
-<Label>Sold Meat</Label>
+<Label>Closing Meat</Label>
 <TextField.Root size={"3"} variant="surface" color="plum" 
                name="sold" value={form.sold} placeholder="Enter meat amount" type="number" onChange={change}
   style={{width:"100%",fontFamily:"Inter"}}></TextField.Root>
