@@ -1,7 +1,8 @@
 import axios from "axios"
 import { val } from "./supabase"
+import { createClient } from "./auth/server"
 const ax=axios.create({
-    baseURL:`${process.env.NEXT_PUBLIC_BACKEND_URL}/api`||"http://localhost:3001/api",
+    baseURL:`${process.env.NEXT_PUBLIC_BACKEND_URL}/api`||"http://backend:3001/api",
     headers:{
         "Content-Type":"application/json"
     },
@@ -9,8 +10,10 @@ const ax=axios.create({
     
 })
 ax.interceptors.request.use(async(data)=>{
-    const{data:da}=await val.auth.getSession();
-    data.headers.Authorization=da.session?.access_token
+    const da=(await createClient()).auth.getSession()
+    const res=(await da).data.session?.access_token
+    console.log(res)
+    data.headers.Authorization=res
     return data;
 })
 export const final_ax=ax
