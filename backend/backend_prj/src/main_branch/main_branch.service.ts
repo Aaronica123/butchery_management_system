@@ -44,11 +44,12 @@ export class MainBranchService {
             transfered:bd.transfered,
             amount:da?.[0].price,
             created: new Date().toLocaleString()
-        },{onConflict:"meat,created"}).like("created",new Date().toLocaleString()).select();
+        }).like("created",new Date().toLocaleString()).select();
         if(Number(error?.code)==23505){
             console.log(error);
             throw new ConflictException("Duplicate stock entry");
         }
+        console.log(data)
         return data;
     }
 
