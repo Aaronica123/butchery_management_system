@@ -75,6 +75,7 @@ return(
     <option value={"chicken"}>Chicken</option>
     <option value={"pork"}>Pork</option>
     <option value={"goat"}>Goat</option>
+    <option value={"liver"}>Liver</option>
 </select>
 </div>
 <div style={{width:"100%",gap:'3px',display:'flex',flexDirection:"column",height:"fit-content"}}>
