@@ -54,7 +54,7 @@ export class MainBranchService {
 
     }
     async fetch(){
-        const{data,error}=await this.db.client.schema("butchery_schema").from("main_branch").select("*");
+        const{data,error}=await this.db.client.schema("butchery_schema").from("main_branch").select("*").order("created",{ascending:false});
         if(error){
             throw new Error(error.message)
         }
