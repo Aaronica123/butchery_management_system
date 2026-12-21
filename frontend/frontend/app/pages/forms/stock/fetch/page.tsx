@@ -1,8 +1,9 @@
 import { final_ax } from "@/components/axios";
 import Head_text, { Child_text1,Child_text,Header } from "@/components/text";
-import { Table, Text } from "@radix-ui/themes";
+import { Badge, Card, Table, Text } from "@radix-ui/themes";
 import { connection } from "next/server";
 import { Suspense } from "react";
+import "./stock.css"
 async function Fetch_Stock(){
 await connection();
 let final=[]
@@ -15,7 +16,7 @@ const data=await final_ax.get("/main-branch/fetch");
     })=>Object.values(val));
     final=fetched;
     }
-    console.log(data);
+    console.log(final);
     return(
 <>
 
@@ -24,7 +25,59 @@ const data=await final_ax.get("/main-branch/fetch");
 <Header>Fetch Stock</Header>
 <Child_text>View butchery stock below</Child_text>
 </div>
-<div style={{width:"100%",height:"430px",display:"flex",flexDirection:"column"}}>
+<div className="stock_tc">
+
+        {final.map((data:[id: 0, meat: "",received:0,wasted: 0,transfered: 0,sold: 0,
+        closing: 0,
+        opening: 0,
+        created: "",
+        amount:0,total:0],key:number)=>(
+    
+       <Card key={key} style={{display:"flex",flexDirection:"column",gap:"8px",border:"solid 1px #742C38"}}>
+    <div style={{display:"block"}}>
+        <Text size={"1"} weight={"light"} style={{display:"flex"}}>Created {new Date(data[8]).toLocaleDateString("us",{day:"numeric",month:"numeric",year:"numeric"})}</Text>
+    </div>
+    <div style={{display:"flex",flexDirection:"row",width:"100%"}}>
+        <div style={{display:"flex",flexDirection:"column",width:"100%"}}>
+            <Text size={"6"} style={{fontFamily:"Lora",wordSpacing:"-1.5px",color:"#282420",display:"flex"}}
+            >{data[1].toUpperCase()}</Text>
+            <Text size={"1"} 
+            style={{fontFamily:"Lora",wordSpacing:"-1.5px",color:"#77716B",display:"flex"}}
+            >Price Per Kg {data[9]} Ksh</Text>
+        </div>
+        <div style={{display:"flex",width:"100%",justifyContent:"right",height:"100%",alignItems:"center"}}>
+           <Text weight={"bold"} size={"4"}>{data[10]} Ksh</Text> 
+        </div>
+    </div>
+    <div style={{display:'flex',flexDirection:"row",width:"100%",justifyContent:"space-between"}}>
+        <div style={{display:"flex",flexDirection:"column"}}>
+            <Text size={"2"}  style={{fontFamily:"Inter",color:"#742C38",wordSpacing:"1.7px"}}>Restock</Text>
+            <Text size={"4"}>{data[2]} kg</Text>
+        </div>
+        <div style={{display:"flex",flexDirection:"column"}}>
+            <Text size={"2"}  style={{fontFamily:"Inter",color:"#742C38",wordSpacing:"1.7px"}}>Waste</Text>
+            <Text>{data[3]} kg</Text>
+        </div>
+        <div style={{display:"flex",flexDirection:"column"}}>
+            <Text size={"2"}  style={{fontFamily:"Inter",color:"#742C38",wordSpacing:"1.7px"}}>Transfered</Text>
+            <Text>{data[4]} kg</Text>
+        </div>
+        <div style={{display:"flex",flexDirection:"column"}}>
+            <Text size={"2"}  style={{fontFamily:"Inter",color:"#742C38",wordSpacing:"1.7px"}}>Sold</Text>
+            <Text>{data[5]} kg</Text>
+        </div>
+        <div style={{display:"flex",flexDirection:"column"}}>
+            <Text size={"2"}  style={{fontFamily:"Inter",color:"#742C38",wordSpacing:"1.7px"}}>Closing</Text>
+            <Text>{data[6]} kg</Text>
+        </div>
+    </div>
+    </Card>
+))}
+       
+
+    
+</div>
+<div className="stock_td">
 <Table.Root variant="surface" size={"2"} style={{borderRadius:"5px",display:"flex",height:"100%"}}>
    <Table.Header>
     <Table.Row style={{background:"#F5ECEE",borderBottom:"#DEDAD4"}}>
