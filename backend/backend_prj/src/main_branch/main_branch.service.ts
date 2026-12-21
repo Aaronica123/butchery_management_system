@@ -6,7 +6,7 @@ import { DbServiceTs } from '../db.service.ts/db.service.ts.js';
 export class MainBranchService {
     constructor(private readonly db:DbServiceTs){}
     async create(bd: MainBranchDto){
-        const v=await this.db.client.schema("butchery_schema").from("main_branch").select("wasted,received,transfered").eq("created",new Date().toLocaleString()).in("meat",[bd.meat.toLowerCase()]);
+        const v=await this.db.client.schema("butchery_schema").from("main_branch").select("wasted,received,transfered").eq("created",new Date().toLocaleString()).eq("meat",bd.meat.toLowerCase());
         console.log(v);
         if(Number(v.data?.length)>0){
             const{data:da,error:er}=await this.db.client.schema("butchery_schema").from("meat_table").select("price").eq("name",bd.meat.toLowerCase());
