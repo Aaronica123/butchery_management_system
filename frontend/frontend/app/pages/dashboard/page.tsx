@@ -59,25 +59,63 @@ async function Dashboard(){
     return(
         <>
        
-        <div style={{width:"100%",height:"100%",display:"flex",flexDirection:"column",gap:"20px"}}>
+        <div style={{width:"100%",height:"100%",display:"flex",flexDirection:"column",gap:"10px"}}>
             <div style={{width:"100%",height:"fit-content",display:"flex",flexDirection:"column",gap:"5px"}}>
                <Header>Welcome User</Header>
                <Child_text>View Todays Butchery Data</Child_text>
             </div>
+            <div style={{display:"flex",flexDirection:'column',gap:'5px'}}>
+            <div style={{display:"flex",flexDirection:"column"}}>
+                <Text size={"4"} style={{fontFamily:"Lora",wordSpacing:"-1.5px",color:"#282420",display:"flex"}}>Opening Stock</Text>
+                <Text size={"1"}
+                style={{fontFamily:"Lora",wordSpacing:"-1.5px",color:"#77716B",display:"flex"}}
+                >View todays opening stock</Text>
+            </div>
+            <Card style={{display:"flex",flexDirection:"column",gap:"10px"}}>
             {final.map((da,index)=>((
-                <Card key={index}>
-                <Header>{da[0].toString().toUpperCase()}</Header>
-                <Text>{da[1]}{da[0].toString()=="chicken"?"pcs":"kg"}</Text>
-
-                </Card>
+                
+                <div key={index} style={{display:"flex",flexDirection:"row"}}>
+                <Text size={"3"}
+                style={{fontFamily:"Lora",wordSpacing:"-1.5px",color:"#77716B",display:"flex",width:"100%",alignItems:"center"}}
+              
+                >{da[0].toString().toUpperCase()}</Text>
+                <Text size={"6"} weight={"bold"}
+                style={{fontFamily:"Lora",wordSpacing:"-1.5px",color:"#282420",display:"flex",width:"100%",justifyContent:"right",alignItems:"center"}}
+                >{da[1]} {da[0].toString()=="chicken"?"pcs":"kg"}</Text>
+                </div>
+                
             )))}
-            {p?.length==0?<Card>
-                <Text>Sales</Text>
-                <Text>0</Text>
+            </Card>
+            </div>
+
+             <div style={{display:"flex",flexDirection:'column',gap:'5px'}}>
+            <div style={{display:"flex",flexDirection:"column"}}>
+                <Text size={"4"} style={{fontFamily:"Lora",wordSpacing:"-1.5px",color:"#282420",display:"flex"}}>
+                    Sales Summary</Text>
+                <Text size={"1"}
+                style={{fontFamily:"Lora",wordSpacing:"-1.5px",color:"#77716B",display:"flex"}}
+                >View Summary of Sales, </Text>
+            </div>
+            
+            {p?.length==0?
+            <Card style={{display:"flex",flexDirection:"column"}}>
+
+                <div style={{display:"flex",flexDirection:'row'}}>
+                <div style={{display:"flex",flexDirection:'column'}}>
+                <Text >Sales</Text>
+                <Text
+                size={"4"} style={{fontFamily:"Lora",wordSpacing:"-1.5px",color:"#282420",display:"flex"}}>0 Ksh</Text>
+                </div> 
+                <div style={{display:"flex",flexDirection:'column'}}>  
                 <Text>Stock Sold</Text>
-                <Text>0</Text>
+                <Text
+                size={"4"} style={{fontFamily:"Lora",wordSpacing:"-1.5px",color:"#282420",display:"flex"}}>0 Ksh</Text>
+                </div> 
+                <div style={{display:"flex",flexDirection:'column'}}>
                 <Text>Matching</Text>
                 <Badge color="orange">0</Badge>
+                </div>
+                </div>
             </Card>:<Card style={{display:"flex",flexDirection:"column",gap:"10px"}}>
                 <div style={{display:'flex',flexDirection:"column"}}>
                 <Text>Sales Amount</Text>
@@ -135,6 +173,7 @@ async function Dashboard(){
                 </Badge>
                 </div>
                 </Card>}
+            </div>    
             {v=="admin"?  
             <div style={{width:"100%",height:"fit-content",display:"flex",flexDirection:"column",gap:"8px"}}>
             <div style={{width:"100%",height:"fit-content",gap:"5px",display:"flex"}}>
