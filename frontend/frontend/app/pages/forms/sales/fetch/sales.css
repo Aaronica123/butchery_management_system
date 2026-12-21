@@ -1,0 +1,36 @@
+.salestc{
+display: flex;
+flex-direction: column;
+width:100%;
+height: 100%;
+}
+.salestd{
+    width:100%;
+    height:430px;
+    display:flex;
+    flex-direction:column;
+}
+@media (max-width:768px) {
+    .salestd{
+        display: none;
+    }
+    .salestc{
+display: flex;
+flex-direction: column;
+width:100%;
+height: 100%;
+}
+    
+}
+@media (min-width:768px) {
+    .salestc{
+        display: none;
+    }
+    .salestd{
+    width:100%;
+    height:430px;
+    display:flex;
+    flex-direction:column;
+}
+    
+}
