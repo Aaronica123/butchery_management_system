@@ -50,7 +50,8 @@ export class ExpensesService {
     }
 
     async fetch(){
-        const {data,error}=await this.client.client.schema("butchery_schema").from("expenses").select("*");
+        const {data,error}=await this.client.client.schema("butchery_schema").from("expenses").select("electricity,packaging,rent,transport,wages,water,total,created,updated")
+        .order("created",{ascending:false});
         if(error){
             throw new Error(error.message)
         }
