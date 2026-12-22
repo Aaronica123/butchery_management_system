@@ -241,6 +241,19 @@ export default function Navbar({children}:{children: React.ReactNode;}){
                         
                        </button>
             </div>
+             <div style={{width:"100%",height:"fit-content",display:"flex",padding:"10px"}}>
+                <button onClick={()=>{route.push('/pages/forms/balances');setact(false);click('b5')}} style={{
+                    cursor:"pointer",padding:"6px",borderRadius:"5px",gap:"5px",border:Active('/pages/forms/balances')?"none":"solid 1px #DEDAD4",
+                    justifyContent:"left",display:"flex",flexDirection:"row",alignItems:"center",
+                    backgroundColor:Active('/pages/forms/balances')?"#742C38":"#FFF9F0",width:"240px",height:"fit-content"}}>
+                            <FilePlus color={Active('/pages/forms/balances')?"#FFFFFF":"#6B5E56"} style={{marginRight:"10px"}}></FilePlus>
+                    
+                    <Text size={"4"} weight={"medium"} style={{fontFamily:"Inter",color:Active('/pages/forms/balances')?"#FFFFFF":"#6B5E56"}}>
+                       View Balances
+                    </Text>  
+                        
+                       </button>
+            </div>
             <div style={{width:"100%",height:"fit-content",display:"flex",padding:"10px"}}>
                 <button onClick={()=>{route.push('/pages/forms/expenses/fetch');setact(false);click('b6')}} style={{
                     cursor:"pointer",padding:"6px",borderRadius:"5px",gap:"5px",border:Active('/pages/forms/expenses/fetch')?"none":"solid 1px #DEDAD4",
