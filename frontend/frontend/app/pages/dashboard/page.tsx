@@ -1,6 +1,6 @@
 
 
-import { Badge, Card } from "@radix-ui/themes"
+import { Badge, Card, Skeleton } from "@radix-ui/themes"
 import { Theme } from "@radix-ui/themes/dist/cjs/index.js";
 import { Button } from "@radix-ui/themes";
 import { Child_text, Child_text1, Header } from "@/components/text";
@@ -12,7 +12,44 @@ import { connection } from "next/server";
 import { createClient } from "@/components/auth/server";
 export default function Render(){
     return(
-        <Suspense fallback={<p>Fetching</p>}>
+        <Suspense fallback={<>
+        
+        <div style={{display:"flex",flexDirection:"column",width:"100%",height:"100%",gap:"10px"}}>
+
+            <Skeleton style={{display:"flex",marginTop:"5px"}}>
+            <div style={{width:"100%",height:"fit-content",display:"flex",flexDirection:"column"}}>
+               <Header>Welcome User</Header>
+               <Child_text>View Todays Butchery Data</Child_text>
+            </div>
+            </Skeleton>
+            <Skeleton style={{display:"flex",marginTop:"5px"}}>
+                 <div style={{display:"flex",flexDirection:'column',gap:'5px'}}>
+            <div style={{display:"flex",flexDirection:"column"}}>
+                <Text size={"4"} style={{fontFamily:"Lora",wordSpacing:"-1.5px",color:"#282420",display:"flex"}}>Opening Stock</Text>
+                <Text size={"1"}
+                style={{fontFamily:"Lora",wordSpacing:"-1.5px",color:"#77716B",display:"flex"}}
+                >View todays opening stock</Text>
+            </div>
+            <Card style={{display:"flex",flexDirection:"column",gap:"10px",height:"100px"}}>
+            
+            </Card>
+            </div>
+            </Skeleton>
+            <Skeleton style={{display:"flex",marginTop:"5px"}}>
+                 <div style={{display:"flex",flexDirection:'column',gap:'5px'}}>
+            <div style={{display:"flex",flexDirection:"column"}}>
+                <Text size={"4"} style={{fontFamily:"Lora",wordSpacing:"-1.5px",color:"#282420",display:"flex"}}>Opening Stock</Text>
+                <Text size={"1"}
+                style={{fontFamily:"Lora",wordSpacing:"-1.5px",color:"#77716B",display:"flex"}}
+                >View todays opening stock</Text>
+            </div>
+            <Card style={{display:"flex",flexDirection:"column",gap:"10px",height:"100px"}}>
+            
+            </Card>
+            </div>
+            </Skeleton>
+        </div>
+        </>}>
             <Dashboard/>
         </Suspense>
     )
@@ -60,7 +97,7 @@ async function Dashboard(){
         <>
        
         <div style={{width:"100%",height:"100%",display:"flex",flexDirection:"column",gap:"10px"}}>
-            <div style={{width:"100%",height:"fit-content",display:"flex",flexDirection:"column",gap:"5px"}}>
+            <div style={{width:"100%",height:"fit-content",display:"flex",flexDirection:"column"}}>
                <Header>Welcome User</Header>
                <Child_text>View Todays Butchery Data</Child_text>
             </div>

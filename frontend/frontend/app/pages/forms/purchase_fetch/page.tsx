@@ -1,6 +1,6 @@
 import { final_ax } from "@/components/axios";
 import { Child_text1,Header,Child_text, Label } from "@/components/text";
-import { Badge, Card, Table, Text } from "@radix-ui/themes";
+import { Badge, Card, Skeleton, Table, Text } from "@radix-ui/themes";
 import { connection } from "next/server";
 import { Suspense } from "react";
 import "./pg.css"
@@ -9,7 +9,37 @@ import { createClient } from "@/components/auth/server";
 export default function Rend(){
     
     return(
-        <Suspense fallback={"Loading Please Wait"}>
+        <Suspense fallback={
+            
+            <div style={{display:"flex",flexDirection:"column",width:"100%",height:"100%",gap:"10px"}}>
+
+            <Skeleton style={{display:"flex",marginTop:"5px"}}>
+            <div style={{width:"100%",height:"fit-content",display:"flex",flexDirection:"column",gap:"3px"}}>
+        <Header>Fetch Purchase</Header>
+        <Child_text>View butchery Purchase below</Child_text>
+        </div>
+            </Skeleton>
+            <Skeleton style={{display:"flex",marginTop:"5px"}}>
+                 
+            <Card style={{display:"flex",flexDirection:"column",gap:"10px",height:"150px"}}>
+            </Card>
+            
+            </Skeleton>
+            <Skeleton style={{display:"flex",marginTop:"5px"}}>
+                 
+            <Card style={{display:"flex",flexDirection:"column",gap:"10px",height:"150px"}}>
+            </Card>
+            
+            </Skeleton>
+            <Skeleton style={{display:"flex",marginTop:"5px"}}>
+                 
+            <Card style={{display:"flex",flexDirection:"column",gap:"10px",height:"150px"}}>
+            </Card>
+            
+            </Skeleton>
+            
+        </div>
+        }>
             <Fetch/>
         </Suspense>
     )
