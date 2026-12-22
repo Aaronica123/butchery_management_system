@@ -11,6 +11,7 @@ import { toast } from "sonner";
 import { Child_text1 } from "./text";
 import { usePathname } from "next/navigation";
 import "../app/pages/forms/purchase_fetch/pg.css"
+import "./navbar.css"
 import { useAuth } from "./auth";
 export default function Navbar({children}:{children: React.ReactNode;}){
     const path=usePathname()
@@ -111,16 +112,19 @@ export default function Navbar({children}:{children: React.ReactNode;}){
                 background:"#FAF9F6",visibility: act ? "visible" : "hidden",
 
             }}>
-            <div style={{display:"flex",flexDirection:"row",width:"100%",
-                height:"fit-content",alignItems:"center"
-                ,gap:"10px",borderBottom:"#6B5E56 solid 1px"
-                }}>
+            <div 
+            className="nav_header_active" 
+            // style={{display:"flex",flexDirection:"row",width:"100%",
+            //     height:"fit-content",alignItems:"center"
+            //     ,gap:"10px",borderBottom:"#6B5E56 solid 1px"
+            //     }}
+                >
             
-            <div style={{width:"100%",justifyContent:"right",padding:"15px",borderRadius:"10px",display:"flex"}}>        
-            <Head_text>Butchery Management System</Head_text>
+            <div style={{width:"100%",justifyContent:"left",padding:"15px",borderRadius:"10px",display:"flex"}}>        
+            <Text size={"5"} style={{letterSpacing:"0.1px",fontFamily:"Lora", color:"#282420"}}>Future Butchery</Text>
             </div>
             <div style={{cursor:"pointer",width:"fit-content",justifyContent:"right",padding:"8px",display:"flex"}}>
-            <div style={{width:"fit-content",display:"flex",padding:"5px",background:"#f0efed",borderRadius:"10px"}}>   
+            <div style={{width:"fit-content",display:"flex",padding:"5px",backgroundColor:"#dbdbdb",borderRadius:"10px"}}>   
             <SidebarClose
             color="#742C38" size={"30"} onClick={()=>setact(false)}
             ></SidebarClose>
@@ -327,7 +331,10 @@ Logging Out
                 
             </div>
             </div>
-            <div className="header" style={{display:"flex",alignItems:"center",width:"100%",height:"60px",gap:"5px",flexShrink:0,borderBottom:"1px black solid"}}>
+            <div className="nav_header" 
+            // style={{display:"flex",alignItems:"center",width:"100%",height:"60px",gap:"5px",flexShrink:0,borderBottom:"1px black solid"}}
+             >
+                <div className="nav_header1" ></div>
                 <div style={{marginLeft:"15px",width:"fit-content",padding:"5px",borderRadius:"10px",
                     backgroundColor:"#dbdbdb",
                     display:"flex",alignItems:"center",justifyContent:"center",cursor:"pointer"}}>
