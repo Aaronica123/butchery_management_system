@@ -1,12 +1,42 @@
 import { final_ax } from "@/components/axios";
 import Head_text, { Child_text, Child_text1,Header } from "@/components/text";
-import { Card, Table, Text } from "@radix-ui/themes";
+import { Card, Skeleton, Table, Text } from "@radix-ui/themes";
 import { connection } from "next/server";
 import { Suspense } from "react";
 import "@/app/pages/forms/stock/fetch/stock.css"
 export default  function Render(){
     return(<>
-    <Suspense fallback={<p>Fetching expenses</p>}>
+    <Suspense fallback={
+         <div style={{display:"flex",flexDirection:"column",width:"100%",height:"100%",gap:"10px"}}>
+
+            <Skeleton style={{display:"flex",marginTop:"5px"}}>
+            <div style={{width:"fit-content",height:"fit-content",display:"flex",flexDirection:"column",gap:"3px"}}>
+        <Header>Fetch Purchase</Header>
+        <Child_text>View butchery Purchase below</Child_text>
+        </div>
+            </Skeleton>
+            <Skeleton style={{display:"flex",marginTop:"5px"}}>
+                 
+            <Card style={{display:"flex",flexDirection:"column",gap:"10px",height:"150px"}}>
+            </Card>
+            
+            </Skeleton>
+            <Skeleton style={{display:"flex",marginTop:"5px"}}>
+                 
+            <Card style={{display:"flex",flexDirection:"column",gap:"10px",height:"150px"}}>
+            </Card>
+            
+            </Skeleton>
+            <Skeleton style={{display:"flex",marginTop:"5px"}}>
+                 
+            <Card style={{display:"flex",flexDirection:"column",gap:"10px",height:"150px"}}>
+            </Card>
+            
+            </Skeleton>
+            
+        </div>
+        
+    }>
         <Expenses_Form/>
     </Suspense>
     </>)
