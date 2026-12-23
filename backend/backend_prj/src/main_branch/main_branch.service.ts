@@ -6,7 +6,7 @@ import { DbServiceTs } from '../db.service.ts/db.service.ts.js';
 export class MainBranchService {
     constructor(private readonly db:DbServiceTs){}
     async create(bd: MainBranchDto){
-        const v=await this.db.client.schema("butchery_schema").from("main_branch").select("wasted,received,transfered").eq("created",new Date().toLocaleString()).eq("meat",bd.meat.toLowerCase());
+        const v=await this.db.client.schema("butchery_schema").from("main_branch").select("wasted,received,transfered").eq("created",bd.created).eq("meat",bd.meat.toLowerCase());
         console.log(v);
         if(Number(v.data?.length)>0){
             const{data:da,error:er}=await this.db.client.schema("butchery_schema").from("meat_table").select("price").eq("name",bd.meat.toLowerCase());
@@ -22,7 +22,7 @@ export class MainBranchService {
             closing:bd.sold,
             transfered:bd.transfered+v?.data?.[0].transfered,
             amount:da?.[0].price,
-            created: new Date().toLocaleString()
+            created: bd.created
         },{onConflict:"meat,created"}).like("created",new Date().toLocaleString()).select();
         if(Number(error?.code)==23505){
             console.log(error);
@@ -43,7 +43,7 @@ export class MainBranchService {
             closing:bd.sold,
             transfered:bd.transfered,
             amount:da?.[0].price,
-            created: new Date().toLocaleString()
+            created: bd.created
         }).like("created",new Date().toLocaleString()).select();
         if(Number(error?.code)==23505){
             console.log(error);
