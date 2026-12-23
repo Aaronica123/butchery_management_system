@@ -7,11 +7,12 @@ import { client_ax } from "@/components/auth/client_axios";
 import { useAuth } from "@/components/auth";
 export default function Stock_form(){
     const v=useAuth()
-    const [form,setform]=useState({wasted:0,received:0,sold:0,transfered:0})
+    const [form,setform]=useState({wasted:0,received:0,sold:0,transfered:0,date:""})
     const[meat,setmeat]=useState({meat:""})
     const[load,setload]=useState(false)
     const change=(e:React.ChangeEvent<HTMLInputElement>)=>{
         const{name,value}=e.target;
+        console.log(form)
         setform((data)=>({
             ...data,
             [name]:value
@@ -29,18 +30,20 @@ export default function Stock_form(){
             setload(true)
         
         console.log(form)
+        console.log(meat)
         const data=await client_ax.post("/main-branch/create",{
             transfered:Number(form.transfered),
             received:Number(form.received),
             sold:Number(form.sold),
             wasted:Number(form.wasted),
+            created:(form.date),
             meat:meat.meat
         })
         console.log(data)
         if(data.status==200||data.status==201){
             alert("Created stock successfully")
             setload(false)
-            setform({wasted:0,received:0,sold:0,transfered:0})
+            setform({wasted:0,received:0,sold:0,transfered:0,date:""})
             return;
         }
 
@@ -77,6 +80,14 @@ return(
     <option value={"goat"}>Goat</option>
     <option value={"liver"}>Liver</option>
 </select>
+</div>
+<div style={{width:"100%",gap:'3px',display:'flex',flexDirection:"column",height:"fit-content"}}>
+
+<Label>Select Date</Label>
+<TextField.Root size={"3"} variant="surface" color="plum" 
+               name="date" value={form.date} placeholder="Enter meat amount" type="date" onChange={change}
+  style={{width:"100%",fontFamily:"Inter"}}></TextField.Root>
+{/* <input name="sold" value={form.sold} placeholder="Enter value" type="number" onChange={change}></input> */}
 </div>
 <div style={{width:"100%",gap:'3px',display:'flex',flexDirection:"column",height:"fit-content"}}>
 
