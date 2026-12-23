@@ -1,5 +1,7 @@
-import { IsNumber,IsOptional } from "class-validator";
+import { IsNumber,IsOptional, IsString } from "class-validator";
 export class ExpenseDto {
+    @IsString()
+    created:string
     @IsNumber()
     @IsOptional()
     rent: Number;
