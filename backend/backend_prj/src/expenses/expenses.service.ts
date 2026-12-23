@@ -8,7 +8,7 @@ export class ExpensesService {
     async update(bd:ExpenseDto){
          const d=await this.client.client.schema("butchery_schema").from("expenses").select(
             "wages,gas,packaging,transport,rent,electricity"
-         ).eq("created",new Date().toLocaleDateString());
+         ).eq("created",bd.created);
          if(Number(d.data?.length)>0){
         const{data,error}=await this.client.client.schema("butchery_schema").from("expenses").upsert({
         electricity:bd.electricity+d?.data?.[0].electricity,
@@ -17,7 +17,7 @@ export class ExpensesService {
         packaging:bd.packaging+d?.data?.[0].packaging,
         transport:bd.transport+d?.data?.[0].transport,
         rent:bd.rent+d?.data?.[0].rent,
-        updated:new Date().toLocaleDateString()
+        updated:bd.created
         },{onConflict:"created"}).eq("created",new Date().toLocaleDateString()).select();
         
         if(data?.length==0){
@@ -36,8 +36,9 @@ export class ExpensesService {
         packaging:bd.packaging,
         transport:bd.transport,
         rent:bd.rent,
-        updated:new Date().toLocaleDateString()
-        },{onConflict:"created"}).eq("created",new Date().toLocaleDateString()).select();
+        created:bd.created,
+        updated:bd.created
+        },{onConflict:"created"}).eq("created",bd.created).select();
         
         if(data?.length==0){
             throw new NotFoundException("Could not update record not created")
