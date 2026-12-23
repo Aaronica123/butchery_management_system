@@ -6,14 +6,14 @@ export class SalesService {
     constructor(private readonly db:DbServiceTs){}
 
    async create(body:SalesObj){
-    const d=await this.db.client.schema("butchery_schema").from("sales").select("cash,mpesa").eq("created",new Date().toLocaleString());
+    const d=await this.db.client.schema("butchery_schema").from("sales").select("cash,mpesa").eq("created",body.created);
     console.log(d)
    if( Number(d.data?.length)>0){
     const{data,error}=await this.db.client.schema("butchery_schema").from("sales").upsert({
         cash:body.cash+((d?.data?.[0].cash)),
         mpesa:body.mpesa+d?.data?.[0].mpesa,
         total:body.cash+((d?.data?.[0].cash))+body.mpesa+d?.data?.[0].mpesa,
-        created:new Date().toLocaleString()
+        created:body.created
     },{onConflict:"created"}).select()
      if(error){
         throw new Error(error.message)
@@ -23,7 +23,7 @@ export class SalesService {
      const{data,error}=await this.db.client.schema("butchery_schema").from("sales").upsert({
         cash:body.cash,
         mpesa:body.mpesa,
-        created:new Date().toLocaleString()
+        created:body.created
     },{onConflict:"created"}).select()
 
     if(error){
