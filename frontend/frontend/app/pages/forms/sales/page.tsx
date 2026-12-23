@@ -7,9 +7,10 @@ import { Card, Text, TextField } from "@radix-ui/themes";
 import { useState } from "react"
 import "../vendor/vendor.css"
 export default function Submit(){
-    const [form,setform]=useState({cash:0,mpesa:0});
+    const [form,setform]=useState({cash:0,mpesa:0,date:""});
     const change=(e:React.ChangeEvent<HTMLInputElement>)=>{
         const{name,value}=e.target
+        console.log(form)
         setform((data)=>({
             ...data,
             [name]:value
@@ -18,7 +19,8 @@ export default function Submit(){
     const submit=async()=>{
         const data=await client_ax.post("/sales/create",{
             cash:Number(form.cash),
-            mpesa:Number(form.mpesa)
+            mpesa:Number(form.mpesa),
+            created:form.date
         });
         if(data.status==200||data.status==201){
             alert("Created sales successfully")
@@ -36,6 +38,13 @@ export default function Submit(){
             <Child_text>Create Your Sales Today</Child_text>
         </div>
             <Card size={"2"} className="card">
+
+                 <div style={{width:'100%',display:"flex",flexDirection:'column',gap:"5px"}}>
+                <Label>Date</Label>
+               <TextField.Root size={"3"} variant="surface" color="plum" 
+               onChange={change} type="date"  value={form.date} name="date" placeholder="enter date"
+  style={{width:"100%",fontFamily:"Inter"}}></TextField.Root>
+  </div>
                 <div style={{width:'100%',display:"flex",flexDirection:'column',gap:"5px"}}>
                 <Label>Cash</Label>
                <TextField.Root size={"3"} variant="surface" color="plum" 

@@ -7,7 +7,7 @@ import { Card,TextField,Text } from "@radix-ui/themes";
 import { useState } from "react"
 import "../vendor/vendor.css"
 export default function Expense_form(){
-    const[form,setform]=useState({rent:0,packaging:0,transport:0,wages:0,gas:0,electricty:0})
+    const[form,setform]=useState({rent:0,packaging:0,transport:0,wages:0,gas:0,electricty:0,date:""})
 
     const change=(e:React.ChangeEvent<HTMLInputElement>)=>{
         const{name,value}=e.target;
@@ -23,11 +23,12 @@ export default function Expense_form(){
             transport:Number(form.transport),
             wages:Number(form.wages),
             gas:0,
-            electricity:Number(form.electricty)
+            electricity:Number(form.electricty),
+            created:form.date
         })
         if(data.status==200||data.status==201){
             alert("Expenses recorded")
-            setform({rent:0,packaging:0,transport:0,wages:0,electricty:0,gas:0})
+            setform({rent:0,packaging:0,transport:0,wages:0,electricty:0,gas:0,date:""})
         }
         else{
             throw new Error(data.data);
@@ -40,6 +41,13 @@ export default function Expense_form(){
             <Child_text1>Use the form below to create expenses</Child_text1>
         </div>
         <Card size={"2"} className="card">
+            <div style={{width:"100%",gap:'3px',display:'flex',flexDirection:"column",height:"fit-content"}}>
+        <Label>Date</Label>
+        <TextField.Root size={"3"} variant="surface" color="plum" 
+                               type="date" name="date" onChange={change} value={form.date} required
+                  style={{width:"100%",fontFamily:"Inter"}}></TextField.Root>
+        {/* <input type="number" name="rent" onChange={change} value={form.rent}></input> */}
+</div>
         <div style={{width:"100%",gap:'3px',display:'flex',flexDirection:"column",height:"fit-content"}}>
         <Label>Rent</Label>
         <TextField.Root size={"3"} variant="surface" color="plum" 
