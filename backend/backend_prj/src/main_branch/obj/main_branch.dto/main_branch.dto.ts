@@ -1,4 +1,5 @@
-import { IsAlphanumeric, IsNotEmpty, IsNumber, Min } from "class-validator";
+import { IsAlphanumeric, IsNotEmpty, IsNumber, Min,IsDate, IsString
+ } from "class-validator";
 export class MainBranchDto {
     @IsAlphanumeric()
     @IsNotEmpty()
@@ -8,6 +9,8 @@ export class MainBranchDto {
     @Min(0)
     received:number;
 
+    @IsString()
+    created:string;
     @IsNumber()
     @Min(0)
     wasted: number;
