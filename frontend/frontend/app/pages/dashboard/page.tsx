@@ -117,10 +117,12 @@ async function Dashboard(){
             <div style={{display:"flex",flexDirection:"column"}}>
                 <Text size={"4"} style={{fontFamily:"Lora",wordSpacing:"-1.5px",color:"#282420",display:"flex"}}>Opening Stock</Text>
                 <Text size={"1"}
-                style={{fontFamily:"Lora",wordSpacing:"-1.5px",color:"#77716B",display:"flex"}}
+                style={{fontFamily:"Lora",wordSpacing:"0.5px",color:"#77716B",display:"flex"}}
                 >View todays opening stock</Text>
             </div>
-            <Card style={{display:"flex",flexDirection:"column",gap:"10px"}}>
+            <Card style={{display:"flex",flexDirection:"column",gap:"10px"
+                ,boxShadow:"0 2px 4px rgba(43, 52, 55, 0.05), 0 5px 12px rgba(43, 52, 55, 0.09),  0 5px 12px rgba(43, 52, 55, 0.09)"
+            }}>
             {final.map((da,index)=>((
                 
                 <div key={index} style={{display:"flex",flexDirection:"row"}}>
@@ -142,14 +144,14 @@ async function Dashboard(){
                 <Text size={"4"} style={{fontFamily:"Lora",wordSpacing:"-1.5px",color:"#282420",display:"flex"}}>
                     Balances Summary</Text>
                 <Text size={"1"}
-                style={{fontFamily:"Lora",wordSpacing:"-1.5px",color:"#77716B",display:"flex"}}
-                >View Yesterdays Balances </Text>
+                style={{fontFamily:"Lora",wordSpacing:"0.5px",color:"#77716B",display:"flex"}}
+                >View Latest Balances </Text>
             </div>
             <div className="stock_tc">
         {fetched1?.map((v,key:number)=>(
             <Card key={key}
             variant="classic"
-           style={{display:"flex",flexDirection:"column",gap:"8px"}}
+           style={{display:"flex",flexDirection:"column",gap:"8px",boxShadow:"0 2px 4px rgba(43, 52, 55, 0.05), 0 5px 12px rgba(43, 52, 55, 0.09),  0 5px 12px rgba(43, 52, 55, 0.09)"}}
            >
             <div style={{display:"block"}}>
                 
@@ -211,12 +213,12 @@ async function Dashboard(){
                 <Text size={"4"} style={{fontFamily:"Lora",wordSpacing:"-1.5px",color:"#282420",display:"flex"}}>
                     Sales Summary</Text>
                 <Text size={"1"}
-                style={{fontFamily:"Lora",wordSpacing:"-1.5px",color:"#77716B",display:"flex"}}
+                style={{fontFamily:"Lora",wordSpacing:"0.5px",color:"#77716B",display:"flex"}}
                 >View Summary of Sales, </Text>
             </div>
             
             {p?.length==0?
-            <Card style={{display:"flex",flexDirection:"column"}}>
+            <Card style={{display:"flex",flexDirection:"column",boxShadow:"0 2px 4px rgba(43, 52, 55, 0.05), 0 5px 12px rgba(43, 52, 55, 0.09),  0 5px 12px rgba(43, 52, 55, 0.09)"}}>
 
                 <div style={{display:"flex",flexDirection:'row'}}>
                 <div style={{display:"flex",flexDirection:'column'}}>
@@ -234,7 +236,7 @@ async function Dashboard(){
                 <Badge color="orange">0</Badge>
                 </div>
                 </div>
-            </Card>:<Card style={{display:"flex",flexDirection:"column",gap:"10px"}}>
+            </Card>:<Card style={{display:"flex",flexDirection:"column",gap:"10px",boxShadow:"0 2px 4px rgba(43, 52, 55, 0.05), 0 5px 12px rgba(43, 52, 55, 0.09),  0 5px 12px rgba(43, 52, 55, 0.09)"}}>
                 <div style={{display:'flex',flexDirection:"column"}}>
                 <Text>Sales Amount</Text>
                 <Text style={{display:"flex"}}>{Number(p?.[0].sales_total)} Ksh</Text>
