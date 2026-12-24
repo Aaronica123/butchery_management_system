@@ -49,12 +49,14 @@ async function Balances() {
 
 const { data } = await (await createClient())
   .schema("butchery_schema")
-  .from("new_view")
-  .select("stock_total,sales_total,diff,dt")
+  .from("new_view1")
+  .select("stock_total,sales_total,diff,dt,td,expenses_sum")
   .order("dt", { ascending: false });
 
 
-    const fetched=data?.map((v:{stock_total:0,sales_total:0,diff:0,dt:""})=>Object.values(v));
+    const fetched=data?.map((v:{stock_total:0,sales_total:0,diff:0,dt:""
+        ,td:0,expenses_sum:0
+    })=>Object.values(v));
     console.log(fetched)
     
     console.log(data)
@@ -82,30 +84,43 @@ const { data } = await (await createClient())
             >
                  {Number(v[2])} Ksh
             </Text>
+             
             
             
         </div>
         <div style={{display:"flex",flexDirection:"column",width:"fit-content",}}>
-            <Badge color={Number(v[2])>0?"green":Number(v[2])==0?"orange":"red"}>
+            <Badge color={Number(v[2])>0?"red":Number(v[2])==0?"orange":"green"}>
                 {Number(v[2])>0?
-                <TrendingUp></TrendingUp>
-                :Number(v[2])==0?0:<TrendingDown></TrendingDown>}
+                <TrendingDown></TrendingDown>
+                :Number(v[2])==0?0:
+                <TrendingUp></TrendingUp>}
             </Badge>
         </div>
         
     </div>
     
-    <div style={{display:'flex',flexDirection:"row",width:"100%",gap:"30px"}}>
+    <div style={{display:'flex',flexDirection:"row",width:"100%",justifyContent:"space-between"}}>
         <div style={{display:"flex",flexDirection:"column"}}>
             <Text size={"2"}  style={{fontFamily:"Inter",color:"#742C38",wordSpacing:"1.7px"}}>Stock</Text>
-            <Text size={"4"}>{v[0]} Ksh</Text>
+            <Text size={"4"}>{v[0]}</Text>
         </div>
         <div style={{display:"flex",flexDirection:"column"}}>
             <Text size={"2"}  style={{fontFamily:"Inter",color:"#742C38",wordSpacing:"1.7px"}}>Sales</Text>
-            <Text  size={"4"} >{v[1]} Ksh</Text>
+            <Text  size={"4"} >{v[1]}</Text>
+        </div>
+        <div style={{display:"flex",flexDirection:"column"}}>
+            <Text size={"2"}  style={{fontFamily:"Inter",color:"#742C38",wordSpacing:"1.7px"}}>Transfered</Text>
+            <Text size={"4"}>{v[4]}</Text>
+        </div>
+        <div style={{display:"flex",flexDirection:"column"}}>
+            <Text size={"2"}  style={{fontFamily:"Inter",color:"#742C38",wordSpacing:"1.7px"}}>Expenses</Text>
+            <Text  size={"4"} >{v[5]}</Text>
         </div>
         
     </div>
+    <Text size={"1"} 
+            style={{fontFamily:"Lora",wordSpacing:"0.5px",color:"#77716B",display:"flex"}}
+            >Prices are in Ksh</Text>
             </Card>
         ))}
     
