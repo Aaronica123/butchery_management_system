@@ -10,6 +10,8 @@ import { val } from "@/components/supabase";
 import { Suspense } from "react";
 import { connection } from "next/server";
 import { createClient } from "@/components/auth/server";
+import { TrendingUp,TrendingDown } from "lucide-react";
+import "@/app/pages/forms/stock/fetch/stock.css"
 export default function Render(){
     return(
         <Suspense fallback={<>
@@ -17,7 +19,7 @@ export default function Render(){
         <div style={{display:"flex",flexDirection:"column",width:"100%",height:"100%",gap:"10px"}}>
 
             <Skeleton style={{display:"flex",marginTop:"5px"}}>
-            <div style={{width:"100%",height:"fit-content",display:"flex",flexDirection:"column"}}>
+            <div style={{width:"fit-content",height:"fit-content",display:"flex",flexDirection:"column"}}>
                <Header>Welcome User</Header>
                <Child_text>View Todays Butchery Data</Child_text>
             </div>
@@ -56,7 +58,17 @@ export default function Render(){
 }
 async function Dashboard(){
     await connection();
-    
+    const { data:d1 } = await (await createClient())
+  .schema("butchery_schema")
+  .from("new_view1")
+  .select("stock_total,sales_total,diff,dt,td,expenses_sum")
+  .order("dt", { ascending: false }).limit(1);
+
+
+    const fetched1=d1?.map((v:{stock_total:0,sales_total:0,diff:0,dt:""
+        ,td:0,expenses_sum:0
+    })=>Object.values(v));
+    console.log(fetched1)
      const da1=(await createClient()).auth.getSession();
      const v=(await da1).data.session?.user?.user_metadata?.role;
      console.log((await da1).data.session);
@@ -125,7 +137,76 @@ async function Dashboard(){
             </Card>
             </div>
 
-             <div style={{display:"flex",flexDirection:'column',gap:'5px'}}>
+<div style={{display:"flex",flexDirection:'column',gap:'5px'}}>
+            <div style={{display:"flex",flexDirection:"column"}}>
+                <Text size={"4"} style={{fontFamily:"Lora",wordSpacing:"-1.5px",color:"#282420",display:"flex"}}>
+                    Balances Summary</Text>
+                <Text size={"1"}
+                style={{fontFamily:"Lora",wordSpacing:"-1.5px",color:"#77716B",display:"flex"}}
+                >View Yesterdays Balances </Text>
+            </div>
+            <div className="stock_tc">
+        {fetched1?.map((v,key:number)=>(
+            <Card key={key}
+            variant="classic"
+           style={{display:"flex",flexDirection:"column",gap:"8px"}}
+           >
+            <div style={{display:"block"}}>
+                
+        <Text size={"1"} weight={"light"} style={{display:"flex"}}>Created {
+    new Date(v[3].toString().toUpperCase()).toLocaleDateString("us",{dateStyle:"full"})
+    }</Text>
+    </div>
+        <div style={{display:"flex",flexDirection:"row",width:"100%"}}>
+        <div style={{display:"flex",flexDirection:"column",width:"100%"}}>
+            <Text size={"6"}  style={{fontFamily:"Lora",wordSpacing:"-1.5px",color:"#282420",display:"flex"}}
+            >
+                 {Number(v[2])} Ksh
+            </Text>
+             
+            
+            
+        </div>
+        <div style={{display:"flex",flexDirection:"column",width:"fit-content",}}>
+            <Badge color={Number(v[2])>0?"red":Number(v[2])==0?"orange":"green"}>
+                {Number(v[2])>0?
+                <TrendingDown></TrendingDown>
+                :Number(v[2])==0?0:
+                <TrendingUp></TrendingUp>}
+            </Badge>
+        </div>
+        
+    </div>
+    
+    <div style={{display:'flex',flexDirection:"row",width:"100%",justifyContent:"space-between"}}>
+        <div style={{display:"flex",flexDirection:"column"}}>
+            <Text size={"2"}  style={{fontFamily:"Inter",color:"#742C38",wordSpacing:"1.7px"}}>Stock</Text>
+            <Text size={"4"}>{v[0]}</Text>
+        </div>
+        <div style={{display:"flex",flexDirection:"column"}}>
+            <Text size={"2"}  style={{fontFamily:"Inter",color:"#742C38",wordSpacing:"1.7px"}}>Sales</Text>
+            <Text  size={"4"} >{v[1]}</Text>
+        </div>
+        <div style={{display:"flex",flexDirection:"column"}}>
+            <Text size={"2"}  style={{fontFamily:"Inter",color:"#742C38",wordSpacing:"1.7px"}}>Transfered</Text>
+            <Text size={"4"}>{v[4]}</Text>
+        </div>
+        <div style={{display:"flex",flexDirection:"column"}}>
+            <Text size={"2"}  style={{fontFamily:"Inter",color:"#742C38",wordSpacing:"1.7px"}}>Expenses</Text>
+            <Text  size={"4"} >{v[5]}</Text>
+        </div>
+        
+    </div>
+    <Text size={"1"} 
+            style={{fontFamily:"Lora",wordSpacing:"0.5px",color:"#77716B",display:"flex"}}
+            >Prices are in Ksh</Text>
+            </Card>
+        ))}
+    
+    </div>
+       </div>
+    
+            <div style={{display:"flex",flexDirection:'column',gap:'5px'}}>
             <div style={{display:"flex",flexDirection:"column"}}>
                 <Text size={"4"} style={{fontFamily:"Lora",wordSpacing:"-1.5px",color:"#282420",display:"flex"}}>
                     Sales Summary</Text>
