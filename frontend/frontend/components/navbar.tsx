@@ -139,6 +139,8 @@ export default function Navbar({children}:{children: React.ReactNode;}){
                     cursor:"pointer",padding:"6px",borderRadius:"5px",gap:"5px",border:Active('/pages/dashboard')?"none":"solid 1px #DEDAD4",
                     justifyContent:"left",display:"flex",flexDirection:"row",alignItems:"center",
                     backgroundColor:Active('/pages/dashboard')?"#742C38":"#FFF9F0",width:"240px",height:"fit-content",
+                    boxShadow:"0 2px 4px rgba(43, 52, 55, 0.05), 0 5px 12px rgba(43, 52, 55, 0.09),  0 5px 12px rgba(43, 52, 55, 0.09)"
+               
                     }}>
                     
                     <LayoutDashboard color={Active('/pages/dashboard')?"#FFF9F0":"#6B5E56" }style={{marginRight:"10px"}}></LayoutDashboard>
@@ -153,7 +155,9 @@ export default function Navbar({children}:{children: React.ReactNode;}){
                 <button onClick={()=>{route.push('/pages/forms/analysis');setact(false);click('b10')}} style={{
                     cursor:"pointer",padding:"6px",borderRadius:"5px",gap:"5px",border:Active('/pages/forms/analysis')?"none":"solid 1px #DEDAD4",
                     justifyContent:"left",display:"flex",flexDirection:"row",alignItems:"center",
-                    backgroundColor:Active('/pages/forms/analysis')?"#742C38":"#FFF9F0",width:"240px",height:"fit-content"}}>
+                    backgroundColor:Active('/pages/forms/analysis')?"#742C38":"#FFF9F0",width:"240px",height:"fit-content"
+                    ,boxShadow:"0 2px 4px rgba(43, 52, 55, 0.05), 0 5px 12px rgba(43, 52, 55, 0.09),  0 5px 12px rgba(43, 52, 55, 0.09)"
+               }}>
                     
                     <Inspect color={Active('/pages/forms/analysis')?"#FFFFFF":"#6B5E56"} style={{marginRight:"10px"}}></Inspect>
                     
@@ -168,7 +172,9 @@ export default function Navbar({children}:{children: React.ReactNode;}){
                   style={{
                     cursor:"pointer",padding:"6px",borderRadius:"5px",gap:"5px",border:Active('/pages/forms')?"none":"solid 1px #DEDAD4",
                     justifyContent:"left",display:"flex",flexDirection:"row",alignItems:"center",
-                    backgroundColor:Active('/pages/forms')?"#742C38":"#FFF9F0",width:"240px",height:"fit-content"}}
+                    backgroundColor:Active('/pages/forms')?"#742C38":"#FFF9F0",width:"240px",height:"fit-content"
+                ,boxShadow:"0 2px 4px rgba(43, 52, 55, 0.05), 0 5px 12px rgba(43, 52, 55, 0.09),  0 5px 12px rgba(43, 52, 55, 0.09)"
+               }}
                     >
 
                     <FilePlus color={Active('/pages/forms')?"#FFFFFF":"#6B5E56" } style={{marginRight:"10px"}}></FilePlus>
@@ -186,7 +192,8 @@ export default function Navbar({children}:{children: React.ReactNode;}){
                   style={{
                     cursor:"pointer",padding:"6px",borderRadius:"5px",gap:"5px",border:Active('/pages/forms/purchase_fetch')?"none":"solid 1px #DEDAD4",
                     justifyContent:"left",display:"flex",flexDirection:"row",alignItems:"center",
-                    backgroundColor:Active('/pages/forms/purchase_fetch')?"#742C38":"#FFF9F0",width:"240px",height:"fit-content"}}
+                    backgroundColor:Active('/pages/forms/purchase_fetch')?"#742C38":"#FFF9F0",width:"240px",height:"fit-content",boxShadow:"0 2px 4px rgba(43, 52, 55, 0.05), 0 5px 12px rgba(43, 52, 55, 0.09),  0 5px 12px rgba(43, 52, 55, 0.09)"
+               }}
                     >
 
                     <FileLineChart color={Active('/pages/forms/purchase_fetch')?"#FFFFFF":"#6B5E56" } style={{marginRight:"10px"}}></FileLineChart>
@@ -203,7 +210,9 @@ export default function Navbar({children}:{children: React.ReactNode;}){
                 style={{
                     cursor:"pointer",padding:"6px",borderRadius:"5px",gap:"5px",border:Active('/pages/forms/stock')?"none":"solid 1px #DEDAD4",
                     justifyContent:"left",display:"flex",flexDirection:"row",alignItems:"center",
-                    backgroundColor:Active('/pages/forms/stock')?"#742C38":"#FFF9F0",width:"240px",height:"fit-content"}}
+                    backgroundColor:Active('/pages/forms/stock')?"#742C38":"#FFF9F0",width:"240px",height:"fit-content"
+                ,boxShadow:"0 2px 4px rgba(43, 52, 55, 0.05), 0 5px 12px rgba(43, 52, 55, 0.09),  0 5px 12px rgba(43, 52, 55, 0.09)"
+                }}
                 
                 >
                     
@@ -219,7 +228,9 @@ export default function Navbar({children}:{children: React.ReactNode;}){
                 <button onClick={()=>{route.push('/pages/forms/stock/fetch');setact(false);click('b4')}} style={{
                     cursor:"pointer",padding:"6px",borderRadius:"5px",gap:"5px",border:Active('/pages/forms/stock/fetch')?"none":"solid 1px #DEDAD4",
                     justifyContent:"left",display:"flex",flexDirection:"row",alignItems:"center",
-                    backgroundColor:Active('/pages/forms/stock/fetch')?"#742C38":"#FFF9F0",width:"240px",height:"fit-content"}}>
+                    backgroundColor:Active('/pages/forms/stock/fetch')?"#742C38":"#FFF9F0",width:"240px",height:"fit-content",
+                    boxShadow:"0 2px 4px rgba(43, 52, 55, 0.05), 0 5px 12px rgba(43, 52, 55, 0.09),  0 5px 12px rgba(43, 52, 55, 0.09)"
+                    }}>
                         
                         <FileLineChart color={Active('/pages/forms/stock/fetch')?"#FFFFFF":"#6B5E56"} style={{marginRight:"10px"}}></FileLineChart>
                     
@@ -232,7 +243,9 @@ export default function Navbar({children}:{children: React.ReactNode;}){
                 <button onClick={()=>{route.push('/pages/forms/expenses');setact(false);click('b5')}} style={{
                     cursor:"pointer",padding:"6px",borderRadius:"5px",gap:"5px",border:Active('/pages/forms/expenses')?"none":"solid 1px #DEDAD4",
                     justifyContent:"left",display:"flex",flexDirection:"row",alignItems:"center",
-                    backgroundColor:Active('/pages/forms/expenses')?"#742C38":"#FFF9F0",width:"240px",height:"fit-content"}}>
+                    backgroundColor:Active('/pages/forms/expenses')?"#742C38":"#FFF9F0",width:"240px",height:"fit-content"
+                    ,boxShadow:"0 2px 4px rgba(43, 52, 55, 0.05), 0 5px 12px rgba(43, 52, 55, 0.09),  0 5px 12px rgba(43, 52, 55, 0.09)"
+               }}>
                             <FilePlus color={Active('/pages/forms/expenses')?"#FFFFFF":"#6B5E56"} style={{marginRight:"10px"}}></FilePlus>
                     
                     <Text size={"4"} weight={"medium"} style={{fontFamily:"Inter",color:Active('/pages/forms/expenses')?"#FFFFFF":"#6B5E56"}}>
@@ -245,7 +258,9 @@ export default function Navbar({children}:{children: React.ReactNode;}){
                 <button onClick={()=>{route.push('/pages/forms/balances');setact(false);click('b5')}} style={{
                     cursor:"pointer",padding:"6px",borderRadius:"5px",gap:"5px",border:Active('/pages/forms/balances')?"none":"solid 1px #DEDAD4",
                     justifyContent:"left",display:"flex",flexDirection:"row",alignItems:"center",
-                    backgroundColor:Active('/pages/forms/balances')?"#742C38":"#FFF9F0",width:"240px",height:"fit-content"}}>
+                    backgroundColor:Active('/pages/forms/balances')?"#742C38":"#FFF9F0",width:"240px",height:"fit-content"
+                    ,boxShadow:"0 2px 4px rgba(43, 52, 55, 0.05), 0 5px 12px rgba(43, 52, 55, 0.09),  0 5px 12px rgba(43, 52, 55, 0.09)"
+               }}>
                             <FilePlus color={Active('/pages/forms/balances')?"#FFFFFF":"#6B5E56"} style={{marginRight:"10px"}}></FilePlus>
                     
                     <Text size={"4"} weight={"medium"} style={{fontFamily:"Inter",color:Active('/pages/forms/balances')?"#FFFFFF":"#6B5E56"}}>
@@ -258,7 +273,9 @@ export default function Navbar({children}:{children: React.ReactNode;}){
                 <button onClick={()=>{route.push('/pages/forms/expenses/fetch');setact(false);click('b6')}} style={{
                     cursor:"pointer",padding:"6px",borderRadius:"5px",gap:"5px",border:Active('/pages/forms/expenses/fetch')?"none":"solid 1px #DEDAD4",
                     justifyContent:"left",display:"flex",flexDirection:"row",alignItems:"center",
-                    backgroundColor:Active('/pages/forms/expenses/fetch')?"#742C38":"#FFF9F0",width:"240px",height:"fit-content"}}>
+                    backgroundColor:Active('/pages/forms/expenses/fetch')?"#742C38":"#FFF9F0",width:"240px",height:"fit-content"
+                    ,boxShadow:"0 2px 4px rgba(43, 52, 55, 0.05), 0 5px 12px rgba(43, 52, 55, 0.09),  0 5px 12px rgba(43, 52, 55, 0.09)"
+               }}>
                             <FileLineChart color={Active('/pages/forms/expenses/fetch')?"#FFFFFF":"#6B5E56"} style={{marginRight:"10px"}}></FileLineChart>
                     
                     <Text size={"4"} weight={"medium"} style={{fontFamily:"Inter",color:Active('/pages/forms/expenses/fetch')?"#FFFFFF":"#6B5E56"}}>
@@ -270,7 +287,9 @@ export default function Navbar({children}:{children: React.ReactNode;}){
                 <button onClick={()=>{route.push('/pages/forms/sales');setact(false);click('b7')}} style={{
                     cursor:"pointer",padding:"6px",borderRadius:"5px",gap:"5px",border:Active('/pages/forms/sales')?"none":"solid 1px #DEDAD4",
                     justifyContent:"left",display:"flex",flexDirection:"row",alignItems:"center",
-                    backgroundColor:Active('/pages/forms/sales')?"#742C38":"#FFF9F0",width:"240px",height:"fit-content"}}>
+                    backgroundColor:Active('/pages/forms/sales')?"#742C38":"#FFF9F0",width:"240px",height:"fit-content"
+                    ,boxShadow:"0 2px 4px rgba(43, 52, 55, 0.05), 0 5px 12px rgba(43, 52, 55, 0.09),  0 5px 12px rgba(43, 52, 55, 0.09)"
+               }}>
                         
                         <FilePlus color={Active('/pages/forms/sales')?"#FFFFFF":"#6B5E56"} style={{marginRight:"10px"}}></FilePlus>
                     
@@ -283,7 +302,9 @@ export default function Navbar({children}:{children: React.ReactNode;}){
                 <button onClick={()=>{route.push('/pages/forms/sales/fetch');setact(false);click('b8')}} style={{
                     cursor:"pointer",padding:"6px",borderRadius:"5px",gap:"5px",border:Active('/pages/forms/sales/fetch')?"none":"solid 1px #DEDAD4",
                     justifyContent:"left",display:"flex",flexDirection:"row",alignItems:"center",
-                    backgroundColor:Active('/pages/forms/sales/fetch')?"#742C38":"#FFF9F0",width:"240px",height:"fit-content"}}>
+                    backgroundColor:Active('/pages/forms/sales/fetch')?"#742C38":"#FFF9F0",width:"240px",height:"fit-content"
+                    ,boxShadow:"0 2px 4px rgba(43, 52, 55, 0.05), 0 5px 12px rgba(43, 52, 55, 0.09),  0 5px 12px rgba(43, 52, 55, 0.09)"
+               }}>
                     
                     <FileLineChart color={Active('/pages/forms/sales/fetch')?"#FFFFFF":"#6B5E56"} style={{marginRight:"10px"}}></FileLineChart>
                     
@@ -296,7 +317,9 @@ export default function Navbar({children}:{children: React.ReactNode;}){
                 <button onClick={()=>{route.push('/pages/forms/vendor');setact(false);click('b8')}} style={{
                     cursor:"pointer",padding:"6px",borderRadius:"5px",gap:"5px",border:Active('/pages/forms/vendor')?"none":"solid 1px #DEDAD4",
                     justifyContent:"left",display:"flex",flexDirection:"row",alignItems:"center",
-                    backgroundColor:Active('/pages/forms/vendor')?"#742C38":"#FFF9F0",width:"240px",height:"fit-content"}}>
+                    backgroundColor:Active('/pages/forms/vendor')?"#742C38":"#FFF9F0",width:"240px",height:"fit-content"
+                    ,boxShadow:"0 2px 4px rgba(43, 52, 55, 0.05), 0 5px 12px rgba(43, 52, 55, 0.09),  0 5px 12px rgba(43, 52, 55, 0.09)"
+               }}>
                     
                     <FileLineChart color={Active('/pages/forms/vendor')?"#FFFFFF":"#6B5E56"} style={{marginRight:"10px"}}></FileLineChart>
                     
@@ -310,7 +333,9 @@ export default function Navbar({children}:{children: React.ReactNode;}){
                 <button onClick={()=>{route.push('/pages/forms/meat');setact(false);click('b8')}} style={{
                     cursor:"pointer",padding:"6px",borderRadius:"5px",gap:"5px",border:Active('/pages/forms/meat')?"none":"solid 1px #DEDAD4",
                     justifyContent:"left",display:"flex",flexDirection:"row",alignItems:"center",
-                    backgroundColor:Active('/pages/forms/meat')?"#742C38":"#FFF9F0",width:"240px",height:"fit-content"}}>
+                    backgroundColor:Active('/pages/forms/meat')?"#742C38":"#FFF9F0",width:"240px",height:"fit-content"
+                    ,boxShadow:"0 2px 4px rgba(43, 52, 55, 0.05), 0 5px 12px rgba(43, 52, 55, 0.09),  0 5px 12px rgba(43, 52, 55, 0.09)"
+               }}>
                     
                     <FileLineChart color={Active('/pages/forms/meat')?"#FFFFFF":"#6B5E56"} style={{marginRight:"10px"}}></FileLineChart>
                     
@@ -326,7 +351,9 @@ export default function Navbar({children}:{children: React.ReactNode;}){
             <div style={{width:"100%",height:"fit-content",display:"flex",padding:"10px"}}>
                 <button onClick={logout} type="button" style={{
                     border:load?"1px black solid":"1px solid #D6C9C0",
-                    cursor:"pointer",width:"240px",borderRadius:"5px",backgroundColor:load?"whitesmoke":"#FFF9F0",padding:"3px",display:"flex",flexDirection:"row",justifyContent:"left",alignItems:"center"}}>
+                    cursor:"pointer",width:"240px",borderRadius:"5px",backgroundColor:load?"whitesmoke":"#FFF9F0",padding:"3px",display:"flex",flexDirection:"row",justifyContent:"left",alignItems:"center"
+                    ,boxShadow:"0 2px 4px rgba(43, 52, 55, 0.05), 0 5px 12px rgba(43, 52, 55, 0.09),  0 5px 12px rgba(43, 52, 55, 0.09)"
+               }}>
                     {load?<div style={{display:'flex',flexDirection:"row",justifyContent:"center",alignItems:"center", gap:"5px"}}>
         <Spinner></Spinner>
       <Text size={"3"} weight={"medium"} style={{fontFamily:"Inter",color:"black"}}>
