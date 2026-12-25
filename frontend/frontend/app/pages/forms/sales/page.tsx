@@ -7,7 +7,7 @@ import { Card, Text, TextField } from "@radix-ui/themes";
 import { useState } from "react"
 import "../vendor/vendor.css"
 export default function Submit(){
-    const [form,setform]=useState({cash:0,mpesa:0,date:""});
+    const [form,setform]=useState({cash:0,mpesa:0,date:"",transfered:0});
     const change=(e:React.ChangeEvent<HTMLInputElement>)=>{
         const{name,value}=e.target
         console.log(form)
@@ -20,6 +20,7 @@ export default function Submit(){
         const data=await client_ax.post("/sales/create",{
             cash:Number(form.cash),
             mpesa:Number(form.mpesa),
+            transfered:Number(form.transfered),
             created:form.date
         });
         if(data.status==200||data.status==201){
@@ -58,6 +59,12 @@ export default function Submit(){
                onChange={change} type="number" min={0} value={form.mpesa} name="mpesa" placeholder="enter mpesa" required
   style={{width:"100%",fontFamily:"Inter"}}></TextField.Root>
   </div>
+ <div style={{width:'100%',display:"flex",flexDirection:'column',gap:"5px"}}>
+                <Label>Transfered</Label>
+               <TextField.Root size={"3"} variant="surface" color="plum" 
+               onChange={change} type="number" min={0} value={form.transfered} name="transfered" placeholder="enter transfered" required
+  style={{width:"100%",fontFamily:"Inter"}}></TextField.Root>
+  </div> 
   <div style={{width:"100%",display:"flex"}}>
     <button
     type="button" onClick={submit}

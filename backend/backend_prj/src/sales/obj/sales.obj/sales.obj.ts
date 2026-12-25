@@ -7,4 +7,6 @@ export class SalesObj {
     created:string;
     @IsNumber()
     mpesa:number;
+    @IsNumber()
+    transfered:number;
 }

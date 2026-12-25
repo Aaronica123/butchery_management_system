@@ -6,12 +6,13 @@ export class SalesService {
     constructor(private readonly db:DbServiceTs){}
 
    async create(body:SalesObj){
-    const d=await this.db.client.schema("butchery_schema").from("sales").select("cash,mpesa").eq("created",body.created);
+    const d=await this.db.client.schema("butchery_schema").from("sales").select("cash,mpesa,transfered").eq("created",body.created);
     console.log(d)
    if( Number(d.data?.length)>0){
     const{data,error}=await this.db.client.schema("butchery_schema").from("sales").upsert({
         cash:body.cash+((d?.data?.[0].cash)),
         mpesa:body.mpesa+d?.data?.[0].mpesa,
+        transfered:body.transfered+((d?.data?.[0].transfered)),
         total:body.cash+((d?.data?.[0].cash))+body.mpesa+d?.data?.[0].mpesa,
         created:body.created
     },{onConflict:"created"}).select()
@@ -21,6 +22,7 @@ export class SalesService {
     return data;
 }else{
      const{data,error}=await this.db.client.schema("butchery_schema").from("sales").upsert({
+        transfered:body.transfered,
         cash:body.cash,
         mpesa:body.mpesa,
         created:body.created
@@ -33,7 +35,7 @@ export class SalesService {
 }
    }
    async fetch(){
-    const {data,error}=await this.db.client.schema("butchery_schema").from("sales").select("*");
+    const {data,error}=await this.db.client.schema("butchery_schema").from("sales").select("cash,mpesa,transfered,total,created").order("created",{ascending:false});
     if(error){
         throw new Error(error.message)
     }
