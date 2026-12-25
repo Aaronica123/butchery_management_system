@@ -5,6 +5,8 @@ import Head_text, { Child_text1,Child_text, Label,Header } from "@/components/te
 import "../vendor/vendor.css"
 import { client_ax } from "@/components/auth/client_axios";
 import { useAuth } from "@/components/auth";
+import { toast } from "sonner";
+import { SquareExclamationPoint } from "lucide-react";
 export default function Stock_form(){
     const v=useAuth()
     const [form,setform]=useState({wasted:0,received:0,sold:0,transfered:0,date:""})
@@ -31,6 +33,23 @@ export default function Stock_form(){
         
         console.log(form)
         console.log(meat)
+        if(meat.meat.length<=0){
+            setload(false)
+            return       toast(
+        <div style={{display:"flex",flexDirection:"row",alignItems:"center",gap:"10px"}}>
+            
+  <SquareExclamationPoint color="#742C38"></SquareExclamationPoint>        
+  <div style={{width:"fit-content",display:"flex",flexDirection:"column"}}>
+    Missing data
+    <Child_text>Meat must be selected</Child_text>
+  </div>
+  </div>,{position:"top-right",action:{label:"Close",onClick:()=>{}},actionButtonStyle:{background:"#D6C9C0",color:"#742C38",},style:{background:"#FAF9F6",border:"1px solid #DEDAD4"
+
+    ,boxShadow:  
+  "0 2px 4px rgba(43, 52, 55, 0.05),0 5px 12px rgba(43, 52, 55, 0.09),  0 5px 12px rgba(43, 52, 55, 0.09)"
+  }});
+
+        }
         const data=await client_ax.post("/main-branch/create",{
             transfered:Number(form.transfered),
             received:Number(form.received),

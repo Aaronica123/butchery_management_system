@@ -43,6 +43,9 @@ export default function Home() {
   </div>
   </div>,{
     position:"top-right",action:{label:"Close",onClick:()=>{}},actionButtonStyle:{background:"#D6C9C0",color:"#742C38",},style:{background:"#FAF9F6",border:"1px solid #DEDAD4"
+           ,boxShadow:  
+  "0 2px 4px rgba(43, 52, 55, 0.05),0 5px 12px rgba(43, 52, 55, 0.09),  0 5px 12px rgba(43, 52, 55, 0.09)"
+ 
 
     }});
  
@@ -61,7 +64,11 @@ export default function Home() {
     Invalid Credentials
     <Child_text>Please Check Email and Password</Child_text>
   </div>
-  </div>,{position:"top-right",action:{label:"Close",onClick:()=>{}},actionButtonStyle:{background:"#D6C9C0",color:"#742C38",},style:{background:"#FAF9F6",border:"1px solid #DEDAD4"}});
+  </div>,{position:"top-right",action:{label:"Close",onClick:()=>{}},actionButtonStyle:{background:"#D6C9C0",color:"#742C38",},style:{background:"#FAF9F6",border:"1px solid #DEDAD4"
+     ,boxShadow:  
+  "0 2px 4px rgba(43, 52, 55, 0.05),0 5px 12px rgba(43, 52, 55, 0.09),  0 5px 12px rgba(43, 52, 55, 0.09)"
+ 
+  }});
 
  }
       throw new Error((await data).error?.message);
